@@ -1,0 +1,21 @@
+Scenario_ID,Route,Median_Pmax,PctCells_ge_1e3_sig1.0,PctCells_ge_1e4_sig1.0,PctCells_ge_1e4_sig0.5,PctCells_ge_1e4_sig1.5
+Mouse_WholeBrain_Microglia,Standard IV LNP,4612.3,84.8,10.1,3.6,10.3
+Mouse_WholeBrain_Microglia,BBB-Shuttle IV LNP,82857.9,100.0,94.7,100.0,74.5
+Mouse_WholeBrain_Microglia,Intranasal LNP,27610.3,99.8,69.7,96.3,47.1
+Mouse_WholeBrain_Microglia,FUS-BBB + IV LNP,53903.8,100.0,88.2,99.9,64.5
+Mouse_WholeBrain_Microglia,ICV / Intrathecal LNP,305248.2,100.0,99.8,100.0,93.7
+Human_WholeBrain_Microglia,Standard IV LNP,581.0,14.8,0.0,0.0,0.4
+Human_WholeBrain_Microglia,BBB-Shuttle IV LNP,10165.0,96.6,31.4,41.4,23.0
+Human_WholeBrain_Microglia,Intranasal LNP,13.0,0.0,0.0,0.0,0.0
+Human_WholeBrain_Microglia,FUS-BBB + IV LNP,603.8,15.8,0.0,0.0,0.4
+Human_WholeBrain_Microglia,ICV / Intrathecal LNP,4440.6,83.9,9.5,3.0,9.8
+Human_WholeBrain_Neurons,Standard IV LNP,59.4,0.0,0.0,0.0,0.0
+Human_WholeBrain_Neurons,BBB-Shuttle IV LNP,1432.7,44.4,0.7,0.0,2.0
+Human_WholeBrain_Neurons,Intranasal LNP,1.5,0.0,0.0,0.0,0.0
+Human_WholeBrain_Neurons,FUS-BBB + IV LNP,70.1,0.1,0.0,0.0,0.0
+Human_WholeBrain_Neurons,ICV / Intrathecal LNP,355.8,6.3,0.0,0.0,0.1
+Human_Focal_Zone_Microglia,Standard IV LNP,693.5,19.3,0.1,0.0,0.6
+Human_Focal_Zone_Microglia,BBB-Shuttle IV LNP,11905.7,97.6,37.2,53.9,26.3
+Human_Focal_Zone_Microglia,Intranasal LNP,1761.1,52.6,1.3,0.0,2.8
+Human_Focal_Zone_Microglia,FUS-BBB + IV LNP,757862.8,100.0,100.0,100.0,98.4
+Human_Focal_Zone_Microglia,ICV / Intrathecal LNP,489197.4,100.0,100.0,100.0,96.7

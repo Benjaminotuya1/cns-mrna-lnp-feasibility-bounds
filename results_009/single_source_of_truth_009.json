@@ -1,0 +1,601 @@
+{
+  "n_monte_carlo": 100000,
+  "sobol_base_n": 16384,
+  "prot_thresh_low": 1000.0,
+  "prot_thresh_high": 10000.0,
+  "mouse_to_human_cliff": {
+    "Standard IV LNP": {
+      "mouse_pmax": 4612.3,
+      "human_whole_pmax": 581.0,
+      "human_focal_pmax": 693.5,
+      "mouse_to_human_cliff_fold": 7.9
+    },
+    "BBB-Shuttle IV LNP": {
+      "mouse_pmax": 82857.9,
+      "human_whole_pmax": 10165.0,
+      "human_focal_pmax": 11905.7,
+      "mouse_to_human_cliff_fold": 8.2
+    },
+    "Intranasal LNP": {
+      "mouse_pmax": 27610.3,
+      "human_whole_pmax": 13.0,
+      "human_focal_pmax": 1761.1,
+      "mouse_to_human_cliff_fold": 2123.9
+    },
+    "FUS-BBB + IV LNP": {
+      "mouse_pmax": 53903.8,
+      "human_whole_pmax": 603.8,
+      "human_focal_pmax": 757862.8,
+      "mouse_to_human_cliff_fold": 89.3
+    },
+    "ICV / Intrathecal LNP": {
+      "mouse_pmax": 305248.2,
+      "human_whole_pmax": 4440.6,
+      "human_focal_pmax": 489197.4,
+      "mouse_to_human_cliff_fold": 68.7
+    }
+  },
+  "table2_rows": [
+    {
+      "Scenario_ID": "Mouse_WholeBrain_Microglia",
+      "Scenario": "Mouse Whole-Brain Microglia (0.45 g)",
+      "Species": "mouse",
+      "Route": "Standard IV LNP",
+      "Median_Mmax_copies": 10.535,
+      "Median_Pmax_copies": 4612.3,
+      "Pmax_P05": 777.3,
+      "Pmax_P25": 2177.8,
+      "Pmax_P75": 9767.2,
+      "Pmax_P95": 27515.6,
+      "Prob_Pmax_ge_1e3_Pct": 92.0,
+      "Prob_Pmax_ge_1e4_Pct": 24.3,
+      "Median_Hours_ge_1e3": 115.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 2.2
+    },
+    {
+      "Scenario_ID": "Mouse_WholeBrain_Microglia",
+      "Scenario": "Mouse Whole-Brain Microglia (0.45 g)",
+      "Species": "mouse",
+      "Route": "BBB-Shuttle IV LNP",
+      "Median_Mmax_copies": 188.618,
+      "Median_Pmax_copies": 82857.9,
+      "Pmax_P05": 14488.2,
+      "Pmax_P25": 39680.4,
+      "Pmax_P75": 173093.7,
+      "Pmax_P95": 461804.7,
+      "Prob_Pmax_ge_1e3_Pct": 100.0,
+      "Prob_Pmax_ge_1e4_Pct": 97.9,
+      "Median_Hours_ge_1e3": 168.0,
+      "Median_Hours_ge_1e4": 143.0,
+      "Fold_Gap_to_1e4": 1.0
+    },
+    {
+      "Scenario_ID": "Mouse_WholeBrain_Microglia",
+      "Scenario": "Mouse Whole-Brain Microglia (0.45 g)",
+      "Species": "mouse",
+      "Route": "Intranasal LNP",
+      "Median_Mmax_copies": 63.158,
+      "Median_Pmax_copies": 27610.3,
+      "Pmax_P05": 4544.6,
+      "Pmax_P25": 12955.6,
+      "Pmax_P75": 58952.9,
+      "Pmax_P95": 166137.6,
+      "Prob_Pmax_ge_1e3_Pct": 100.0,
+      "Prob_Pmax_ge_1e4_Pct": 81.8,
+      "Median_Hours_ge_1e3": 166.0,
+      "Median_Hours_ge_1e4": 88.0,
+      "Fold_Gap_to_1e4": 1.0
+    },
+    {
+      "Scenario_ID": "Mouse_WholeBrain_Microglia",
+      "Scenario": "Mouse Whole-Brain Microglia (0.45 g)",
+      "Species": "mouse",
+      "Route": "FUS-BBB + IV LNP",
+      "Median_Mmax_copies": 123.443,
+      "Median_Pmax_copies": 53903.8,
+      "Pmax_P05": 9553.1,
+      "Pmax_P25": 26039.3,
+      "Pmax_P75": 112348.8,
+      "Pmax_P95": 298169.5,
+      "Prob_Pmax_ge_1e3_Pct": 100.0,
+      "Prob_Pmax_ge_1e4_Pct": 94.5,
+      "Median_Hours_ge_1e3": 167.0,
+      "Median_Hours_ge_1e4": 122.0,
+      "Fold_Gap_to_1e4": 1.0
+    },
+    {
+      "Scenario_ID": "Mouse_WholeBrain_Microglia",
+      "Scenario": "Mouse Whole-Brain Microglia (0.45 g)",
+      "Species": "mouse",
+      "Route": "ICV / Intrathecal LNP",
+      "Median_Mmax_copies": 698.839,
+      "Median_Pmax_copies": 305248.2,
+      "Pmax_P05": 47127.1,
+      "Pmax_P25": 138686.6,
+      "Pmax_P75": 666369.3,
+      "Pmax_P95": 1936359.6,
+      "Prob_Pmax_ge_1e3_Pct": 100.0,
+      "Prob_Pmax_ge_1e4_Pct": 100.0,
+      "Median_Hours_ge_1e3": 168.0,
+      "Median_Hours_ge_1e4": 166.0,
+      "Fold_Gap_to_1e4": 1.0
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Microglia",
+      "Scenario": "Human Whole-Brain Microglia (1,400 g)",
+      "Species": "human",
+      "Route": "Standard IV LNP",
+      "Median_Mmax_copies": 1.321,
+      "Median_Pmax_copies": 581.0,
+      "Pmax_P05": 66.4,
+      "Pmax_P25": 232.7,
+      "Pmax_P75": 1454.3,
+      "Pmax_P95": 5118.0,
+      "Prob_Pmax_ge_1e3_Pct": 34.5,
+      "Prob_Pmax_ge_1e4_Pct": 1.4,
+      "Median_Hours_ge_1e3": 0.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 17.2
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Microglia",
+      "Scenario": "Human Whole-Brain Microglia (1,400 g)",
+      "Species": "human",
+      "Route": "BBB-Shuttle IV LNP",
+      "Median_Mmax_copies": 23.053,
+      "Median_Pmax_copies": 10165.0,
+      "Pmax_P05": 1322.0,
+      "Pmax_P25": 4271.3,
+      "Pmax_P75": 23953.3,
+      "Pmax_P95": 78703.9,
+      "Prob_Pmax_ge_1e3_Pct": 97.0,
+      "Prob_Pmax_ge_1e4_Pct": 50.5,
+      "Median_Hours_ge_1e3": 152.0,
+      "Median_Hours_ge_1e4": 10.0,
+      "Fold_Gap_to_1e4": 1.0
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Microglia",
+      "Scenario": "Human Whole-Brain Microglia (1,400 g)",
+      "Species": "human",
+      "Route": "Intranasal LNP",
+      "Median_Mmax_copies": 0.03,
+      "Median_Pmax_copies": 13.0,
+      "Pmax_P05": 1.4,
+      "Pmax_P25": 5.1,
+      "Pmax_P75": 33.5,
+      "Pmax_P95": 122.2,
+      "Prob_Pmax_ge_1e3_Pct": 0.0,
+      "Prob_Pmax_ge_1e4_Pct": 0.0,
+      "Median_Hours_ge_1e3": 0.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 766.8
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Microglia",
+      "Scenario": "Human Whole-Brain Microglia (1,400 g)",
+      "Species": "human",
+      "Route": "FUS-BBB + IV LNP",
+      "Median_Mmax_copies": 1.372,
+      "Median_Pmax_copies": 603.8,
+      "Pmax_P05": 64.7,
+      "Pmax_P25": 234.1,
+      "Pmax_P75": 1535.8,
+      "Pmax_P95": 5751.0,
+      "Prob_Pmax_ge_1e3_Pct": 35.8,
+      "Prob_Pmax_ge_1e4_Pct": 1.9,
+      "Median_Hours_ge_1e3": 0.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 16.6
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Microglia",
+      "Scenario": "Human Whole-Brain Microglia (1,400 g)",
+      "Species": "human",
+      "Route": "ICV / Intrathecal LNP",
+      "Median_Mmax_copies": 10.097,
+      "Median_Pmax_copies": 4440.6,
+      "Pmax_P05": 485.7,
+      "Pmax_P25": 1733.9,
+      "Pmax_P75": 11371.4,
+      "Pmax_P95": 40416.0,
+      "Prob_Pmax_ge_1e3_Pct": 86.0,
+      "Prob_Pmax_ge_1e4_Pct": 28.1,
+      "Median_Hours_ge_1e3": 111.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 2.3
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Neurons",
+      "Scenario": "Human Whole-Brain Neurons (1,400 g)",
+      "Species": "human",
+      "Route": "Standard IV LNP",
+      "Median_Mmax_copies": 0.135,
+      "Median_Pmax_copies": 59.4,
+      "Pmax_P05": 7.0,
+      "Pmax_P25": 24.1,
+      "Pmax_P75": 146.1,
+      "Pmax_P95": 502.9,
+      "Prob_Pmax_ge_1e3_Pct": 1.3,
+      "Prob_Pmax_ge_1e4_Pct": 0.0,
+      "Median_Hours_ge_1e3": 0.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 168.4
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Neurons",
+      "Scenario": "Human Whole-Brain Neurons (1,400 g)",
+      "Species": "human",
+      "Route": "BBB-Shuttle IV LNP",
+      "Median_Mmax_copies": 3.283,
+      "Median_Pmax_copies": 1432.7,
+      "Pmax_P05": 187.1,
+      "Pmax_P25": 606.7,
+      "Pmax_P75": 3405.8,
+      "Pmax_P95": 11032.1,
+      "Prob_Pmax_ge_1e3_Pct": 61.0,
+      "Prob_Pmax_ge_1e4_Pct": 5.9,
+      "Median_Hours_ge_1e3": 48.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 7.0
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Neurons",
+      "Scenario": "Human Whole-Brain Neurons (1,400 g)",
+      "Species": "human",
+      "Route": "Intranasal LNP",
+      "Median_Mmax_copies": 0.003,
+      "Median_Pmax_copies": 1.5,
+      "Pmax_P05": 0.2,
+      "Pmax_P25": 0.6,
+      "Pmax_P75": 3.9,
+      "Pmax_P95": 13.9,
+      "Prob_Pmax_ge_1e3_Pct": 0.0,
+      "Prob_Pmax_ge_1e4_Pct": 0.0,
+      "Median_Hours_ge_1e3": 0.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 6541.0
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Neurons",
+      "Scenario": "Human Whole-Brain Neurons (1,400 g)",
+      "Species": "human",
+      "Route": "FUS-BBB + IV LNP",
+      "Median_Mmax_copies": 0.16,
+      "Median_Pmax_copies": 70.1,
+      "Pmax_P05": 7.5,
+      "Pmax_P25": 27.3,
+      "Pmax_P75": 179.8,
+      "Pmax_P95": 668.7,
+      "Prob_Pmax_ge_1e3_Pct": 2.5,
+      "Prob_Pmax_ge_1e4_Pct": 0.0,
+      "Median_Hours_ge_1e3": 0.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 142.6
+    },
+    {
+      "Scenario_ID": "Human_WholeBrain_Neurons",
+      "Scenario": "Human Whole-Brain Neurons (1,400 g)",
+      "Species": "human",
+      "Route": "ICV / Intrathecal LNP",
+      "Median_Mmax_copies": 0.811,
+      "Median_Pmax_copies": 355.8,
+      "Pmax_P05": 38.8,
+      "Pmax_P25": 138.7,
+      "Pmax_P75": 911.2,
+      "Pmax_P95": 3245.4,
+      "Prob_Pmax_ge_1e3_Pct": 22.9,
+      "Prob_Pmax_ge_1e4_Pct": 0.4,
+      "Median_Hours_ge_1e3": 0.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 28.1
+    },
+    {
+      "Scenario_ID": "Human_Focal_Zone_Microglia",
+      "Scenario": "Human Focal Delivery Zone (Local MG)",
+      "Species": "human",
+      "Route": "Standard IV LNP",
+      "Median_Mmax_copies": 1.582,
+      "Median_Pmax_copies": 693.5,
+      "Pmax_P05": 78.3,
+      "Pmax_P25": 276.9,
+      "Pmax_P75": 1734.4,
+      "Pmax_P95": 6074.4,
+      "Prob_Pmax_ge_1e3_Pct": 39.4,
+      "Prob_Pmax_ge_1e4_Pct": 2.0,
+      "Median_Hours_ge_1e3": 0.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 14.4
+    },
+    {
+      "Scenario_ID": "Human_Focal_Zone_Microglia",
+      "Scenario": "Human Focal Delivery Zone (Local MG)",
+      "Species": "human",
+      "Route": "BBB-Shuttle IV LNP",
+      "Median_Mmax_copies": 27.391,
+      "Median_Pmax_copies": 11905.7,
+      "Pmax_P05": 1548.8,
+      "Pmax_P25": 5079.5,
+      "Pmax_P75": 28326.1,
+      "Pmax_P95": 91363.4,
+      "Prob_Pmax_ge_1e3_Pct": 97.9,
+      "Prob_Pmax_ge_1e4_Pct": 55.6,
+      "Median_Hours_ge_1e3": 159.0,
+      "Median_Hours_ge_1e4": 33.0,
+      "Fold_Gap_to_1e4": 1.0
+    },
+    {
+      "Scenario_ID": "Human_Focal_Zone_Microglia",
+      "Scenario": "Human Focal Delivery Zone (Local MG)",
+      "Species": "human",
+      "Route": "Intranasal LNP",
+      "Median_Mmax_copies": 4.031,
+      "Median_Pmax_copies": 1761.1,
+      "Pmax_P05": 191.5,
+      "Pmax_P25": 691.4,
+      "Pmax_P75": 4509.2,
+      "Pmax_P95": 16040.6,
+      "Prob_Pmax_ge_1e3_Pct": 65.8,
+      "Prob_Pmax_ge_1e4_Pct": 10.1,
+      "Median_Hours_ge_1e3": 61.0,
+      "Median_Hours_ge_1e4": 0.0,
+      "Fold_Gap_to_1e4": 5.7
+    },
+    {
+      "Scenario_ID": "Human_Focal_Zone_Microglia",
+      "Scenario": "Human Focal Delivery Zone (Local MG)",
+      "Species": "human",
+      "Route": "FUS-BBB + IV LNP",
+      "Median_Mmax_copies": 1724.475,
+      "Median_Pmax_copies": 757862.8,
+      "Pmax_P05": 80320.5,
+      "Pmax_P25": 296014.4,
+      "Pmax_P75": 1926163.1,
+      "Pmax_P95": 7105170.6,
+      "Prob_Pmax_ge_1e3_Pct": 100.0,
+      "Prob_Pmax_ge_1e4_Pct": 100.0,
+      "Median_Hours_ge_1e3": 168.0,
+      "Median_Hours_ge_1e4": 167.0,
+      "Fold_Gap_to_1e4": 1.0
+    },
+    {
+      "Scenario_ID": "Human_Focal_Zone_Microglia",
+      "Scenario": "Human Focal Delivery Zone (Local MG)",
+      "Species": "human",
+      "Route": "ICV / Intrathecal LNP",
+      "Median_Mmax_copies": 1111.851,
+      "Median_Pmax_copies": 489197.4,
+      "Pmax_P05": 53618.9,
+      "Pmax_P25": 189250.8,
+      "Pmax_P75": 1252055.7,
+      "Pmax_P95": 4451437.7,
+      "Prob_Pmax_ge_1e3_Pct": 100.0,
+      "Prob_Pmax_ge_1e4_Pct": 99.9,
+      "Median_Hours_ge_1e3": 168.0,
+      "Median_Hours_ge_1e4": 167.0,
+      "Fold_Gap_to_1e4": 1.0
+    }
+  ],
+  "table3_lber": [
+    {
+      "Route": "Standard IV LNP",
+      "Median_Liver_Dose_mg": 14.65,
+      "Median_Brain_Dose_mg": 0.0139,
+      "Median_LBER_Liver_to_Brain": 1050.3,
+      "LBER_IQR": "590.2\u20131869.5",
+      "Req_Dose_for_WholeBrain_1e4_mg": 380.7,
+      "Req_Liver_Load_vs_MTD_Fold": 5.37
+    },
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Median_Liver_Dose_mg": 12.85,
+      "Median_Brain_Dose_mg": 0.1714,
+      "Median_LBER_Liver_to_Brain": 74.7,
+      "LBER_IQR": "46.4\u2013120.8",
+      "Req_Dose_for_WholeBrain_1e4_mg": 22.1,
+      "Req_Liver_Load_vs_MTD_Fold": 0.27
+    },
+    {
+      "Route": "Intranasal LNP",
+      "Median_Liver_Dose_mg": 0.01,
+      "Median_Brain_Dose_mg": 0.0021,
+      "Median_LBER_Liver_to_Brain": 5.8,
+      "LBER_IQR": "2.9\u201311.5",
+      "Req_Dose_for_WholeBrain_1e4_mg": 420.0,
+      "Req_Liver_Load_vs_MTD_Fold": 0.2
+    },
+    {
+      "Route": "FUS-BBB + IV LNP",
+      "Median_Liver_Dose_mg": 13.79,
+      "Median_Brain_Dose_mg": 0.27,
+      "Median_LBER_Liver_to_Brain": 51.0,
+      "LBER_IQR": "32.8\u201379.8",
+      "Req_Dose_for_WholeBrain_1e4_mg": 367.5,
+      "Req_Liver_Load_vs_MTD_Fold": 4.88
+    },
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Median_Liver_Dose_mg": 0.1,
+      "Median_Brain_Dose_mg": 0.4499,
+      "Median_LBER_Liver_to_Brain": 0.2,
+      "LBER_IQR": "0.1\u20130.3",
+      "Req_Dose_for_WholeBrain_1e4_mg": 5.1,
+      "Req_Liver_Load_vs_MTD_Fold": 0.0
+    }
+  ],
+  "sobol_standard_iv": [
+    {
+      "Route": "Standard IV LNP",
+      "Parameter": "Clinical Dose (mg)",
+      "Sobol_S1": 0.2556,
+      "Sobol_ST": 0.2556,
+      "Spearman_Rho": 0.499
+    },
+    {
+      "Route": "Standard IV LNP",
+      "Parameter": "Brain Fraction (f_brain)",
+      "Sobol_S1": 0.2556,
+      "Sobol_ST": 0.2556,
+      "Spearman_Rho": 0.499
+    },
+    {
+      "Route": "Standard IV LNP",
+      "Parameter": "Spatial Access (f_spatial)",
+      "Sobol_S1": 0.0013,
+      "Sobol_ST": 0.0013,
+      "Spearman_Rho": 0.034
+    },
+    {
+      "Route": "Standard IV LNP",
+      "Parameter": "Cell Uptake Share (f_cell)",
+      "Sobol_S1": 0.0926,
+      "Sobol_ST": 0.0926,
+      "Spearman_Rho": 0.295
+    },
+    {
+      "Route": "Standard IV LNP",
+      "Parameter": "Endosomal Escape (eta_esc)",
+      "Sobol_S1": 0.0926,
+      "Sobol_ST": 0.0926,
+      "Spearman_Rho": 0.295
+    },
+    {
+      "Route": "Standard IV LNP",
+      "Parameter": "mRNA Half-Life (h)",
+      "Sobol_S1": 0.0229,
+      "Sobol_ST": 0.0232,
+      "Spearman_Rho": 0.145
+    },
+    {
+      "Route": "Standard IV LNP",
+      "Parameter": "Translation Rate (prot/h)",
+      "Sobol_S1": 0.2556,
+      "Sobol_ST": 0.2556,
+      "Spearman_Rho": 0.499
+    },
+    {
+      "Route": "Standard IV LNP",
+      "Parameter": "Protein Half-Life (h)",
+      "Sobol_S1": 0.0234,
+      "Sobol_ST": 0.0237,
+      "Spearman_Rho": 0.147
+    }
+  ],
+  "sobol_bbb_shuttle": [
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Parameter": "Clinical Dose (mg)",
+      "Sobol_S1": 0.2879,
+      "Sobol_ST": 0.2879,
+      "Spearman_Rho": 0.531
+    },
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Parameter": "Brain Fraction (f_brain)",
+      "Sobol_S1": 0.1954,
+      "Sobol_ST": 0.1954,
+      "Spearman_Rho": 0.433
+    },
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Parameter": "Spatial Access (f_spatial)",
+      "Sobol_S1": 0.0014,
+      "Sobol_ST": 0.0014,
+      "Spearman_Rho": 0.036
+    },
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Parameter": "Cell Uptake Share (f_cell)",
+      "Sobol_S1": 0.0705,
+      "Sobol_ST": 0.0705,
+      "Spearman_Rho": 0.257
+    },
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Parameter": "Endosomal Escape (eta_esc)",
+      "Sobol_S1": 0.1044,
+      "Sobol_ST": 0.1044,
+      "Spearman_Rho": 0.313
+    },
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Parameter": "mRNA Half-Life (h)",
+      "Sobol_S1": 0.0258,
+      "Sobol_ST": 0.0262,
+      "Spearman_Rho": 0.154
+    },
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Parameter": "Translation Rate (prot/h)",
+      "Sobol_S1": 0.2879,
+      "Sobol_ST": 0.2879,
+      "Spearman_Rho": 0.531
+    },
+    {
+      "Route": "BBB-Shuttle IV LNP",
+      "Parameter": "Protein Half-Life (h)",
+      "Sobol_S1": 0.0263,
+      "Sobol_ST": 0.0267,
+      "Spearman_Rho": 0.156
+    }
+  ],
+  "sobol_icv_it": [
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Parameter": "Clinical Dose (mg)",
+      "Sobol_S1": 0.4185,
+      "Sobol_ST": 0.4185,
+      "Spearman_Rho": 0.648
+    },
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Parameter": "Brain Fraction (f_brain)",
+      "Sobol_S1": 0.0896,
+      "Sobol_ST": 0.0896,
+      "Spearman_Rho": 0.289
+    },
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Parameter": "Spatial Access (f_spatial)",
+      "Sobol_S1": 0.0765,
+      "Sobol_ST": 0.0765,
+      "Spearman_Rho": 0.267
+    },
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Parameter": "Cell Uptake Share (f_cell)",
+      "Sobol_S1": 0.0335,
+      "Sobol_ST": 0.0335,
+      "Spearman_Rho": 0.176
+    },
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Parameter": "Endosomal Escape (eta_esc)",
+      "Sobol_S1": 0.0896,
+      "Sobol_ST": 0.0896,
+      "Spearman_Rho": 0.289
+    },
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Parameter": "mRNA Half-Life (h)",
+      "Sobol_S1": 0.0221,
+      "Sobol_ST": 0.0225,
+      "Spearman_Rho": 0.143
+    },
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Parameter": "Translation Rate (prot/h)",
+      "Sobol_S1": 0.2472,
+      "Sobol_ST": 0.2472,
+      "Spearman_Rho": 0.488
+    },
+    {
+      "Route": "ICV / Intrathecal LNP",
+      "Parameter": "Protein Half-Life (h)",
+      "Sobol_S1": 0.0226,
+      "Sobol_ST": 0.0229,
+      "Spearman_Rho": 0.144
+    }
+  ]
+}

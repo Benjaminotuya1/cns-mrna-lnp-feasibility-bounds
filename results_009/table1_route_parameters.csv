@@ -1,0 +1,6 @@
+Route,Human_Dose_mg,Human_Brain_Frac_Pct,Spatial_WholeBrain_Pct,Spatial_Focal_Pct,Microglia_Share_Pct,Hepatic_Sink_Pct
+Standard IV LNP,7.0–70.0,0.02–0.20%,85–100%,85–100%,5–20%,55–80%
+BBB-Shuttle IV LNP,7.0–70.0,0.30–2.00%,85–100%,85–100%,8–25%,45–75%
+Intranasal LNP,0.2–1.5,0.10–1.50%,5–15%,20–50%,10–25%,1–5%
+FUS-BBB + IV LNP,7.0–70.0,0.50–3.00%,1–8%,75–95%,10–30%,50–78%
+ICV / Intrathecal LNP,0.5–10.0,10.00–40.00%,5–18%,30–65%,15–35%,2–10%
