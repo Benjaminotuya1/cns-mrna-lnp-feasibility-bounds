@@ -1,6 +1,0 @@
-Route,Median_Liver_Dose_mg,Median_Brain_Dose_mg,Median_LBER_Liver_to_Brain,LBER_IQR,Req_Dose_for_WholeBrain_1e4_mg,Req_Liver_Load_vs_MTD_Fold
-Standard IV LNP,14.65,0.0139,1050.3,590.2–1869.5,380.7,5.37
-BBB-Shuttle IV LNP,12.85,0.1714,74.7,46.4–120.8,22.1,0.27
-Intranasal LNP,0.01,0.0021,5.8,2.9–11.5,420.0,0.2
-FUS-BBB + IV LNP,13.79,0.27,51.0,32.8–79.8,367.5,4.88
-ICV / Intrathecal LNP,0.1,0.4499,0.2,0.1–0.3,5.1,0.0

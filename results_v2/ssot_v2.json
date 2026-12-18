@@ -1,0 +1,43 @@
+{
+  "n_mc": 50000,
+  "mouse_microglia": 3500000.0,
+  "human_microglia": 10000000000.0,
+  "cell_sink_expansion_fold": 2857.0,
+  "ratios": {
+    "Standard IV LNP": {
+      "mouse_med": 10675.0,
+      "human_whole_med": 570.0,
+      "human_focal_med": 612.0,
+      "mouse_to_human_whole_ratio": 18.7,
+      "focal_to_whole_ratio": 1.1
+    },
+    "BBB-Shuttle IV LNP": {
+      "mouse_med": 190552.0,
+      "human_whole_med": 9931.0,
+      "human_focal_med": 10586.0,
+      "mouse_to_human_whole_ratio": 19.2,
+      "focal_to_whole_ratio": 1.1
+    },
+    "Intranasal LNP": {
+      "mouse_med": 109804.0,
+      "human_whole_med": 68.0,
+      "human_focal_med": 786.0,
+      "mouse_to_human_whole_ratio": 1617.2,
+      "focal_to_whole_ratio": 11.6
+    },
+    "FUS-BBB + IV LNP": {
+      "mouse_med": 213995.0,
+      "human_whole_med": 4424.0,
+      "human_focal_med": 156990.0,
+      "mouse_to_human_whole_ratio": 48.4,
+      "focal_to_whole_ratio": 35.5
+    },
+    "ICV / Intrathecal LNP": {
+      "mouse_med": 604140.0,
+      "human_whole_med": 9924.0,
+      "human_focal_med": 104406.0,
+      "mouse_to_human_whole_ratio": 60.9,
+      "focal_to_whole_ratio": 10.5
+    }
+  }
+}
