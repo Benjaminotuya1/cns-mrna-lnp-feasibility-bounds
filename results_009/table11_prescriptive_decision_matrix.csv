@@ -1,0 +1,21 @@
+Disease_Archetype,Route,Threshold_Prot,Median_Pmax,PRT_Pct,Decision
+Diffuse AD Microglia (TREM2/CD33),Standard IV LNP,10000,585.0,1.4,NO-GO
+Diffuse AD Microglia (TREM2/CD33),BBB-Shuttle IV LNP,10000,10173.4,50.6,CONDITIONAL
+Diffuse AD Microglia (TREM2/CD33),Intranasal LNP,10000,13.1,0.0,NO-GO
+Diffuse AD Microglia (TREM2/CD33),FUS-BBB + IV LNP,10000,601.2,1.7,NO-GO
+Diffuse AD Microglia (TREM2/CD33),ICV / Intrathecal LNP,10000,4312.4,27.5,NO-GO
+"Global Neuronal Enzyme (LSD, 500/cell)",Standard IV LNP,500,59.1,4.8,NO-GO
+"Global Neuronal Enzyme (LSD, 500/cell)",BBB-Shuttle IV LNP,500,1437.9,83.4,GO
+"Global Neuronal Enzyme (LSD, 500/cell)",Intranasal LNP,500,1.5,0.0,NO-GO
+"Global Neuronal Enzyme (LSD, 500/cell)",FUS-BBB + IV LNP,500,70.1,7.5,NO-GO
+"Global Neuronal Enzyme (LSD, 500/cell)",ICV / Intrathecal LNP,500,346.6,40.0,CONDITIONAL
+Focal Circuit Neurotrophin (BF/Hipp),Standard IV LNP,1000,679.6,38.9,CONDITIONAL
+Focal Circuit Neurotrophin (BF/Hipp),BBB-Shuttle IV LNP,1000,11827.3,99.0,GO
+Focal Circuit Neurotrophin (BF/Hipp),Intranasal LNP,1000,1746.2,65.5,CONDITIONAL
+Focal Circuit Neurotrophin (BF/Hipp),FUS-BBB + IV LNP,1000,746990.6,100.0,GO
+Focal Circuit Neurotrophin (BF/Hipp),ICV / Intrathecal LNP,1000,492142.5,100.0,GO
+Periventricular / CSF-Shell Receptor,Standard IV LNP,10000,692.4,2.0,NO-GO
+Periventricular / CSF-Shell Receptor,BBB-Shuttle IV LNP,10000,11841.2,56.0,CONDITIONAL
+Periventricular / CSF-Shell Receptor,Intranasal LNP,10000,1740.9,10.1,NO-GO
+Periventricular / CSF-Shell Receptor,FUS-BBB + IV LNP,10000,734006.8,100.0,GO
+Periventricular / CSF-Shell Receptor,ICV / Intrathecal LNP,10000,486544.5,100.0,GO
