@@ -81,7 +81,7 @@ for k, v in [
     ("Article type", "Original research (modelling and simulation)"),
     ("Running title", "Mass balance of CNS mRNA-LNP delivery"),
     ("Keywords", KEYWORDS),
-    ("Word count", f"abstract {WORDS}; main text 11,195 (excluding tables, figure legends "
+    ("Word count", f"abstract {WORDS}; main text 11,216 (excluding tables, figure legends "
                    "and references)"),
     ("Display items", "6 figures, 5 tables in the main text; 15 supplementary tables"),
     ("Target journal", "Journal of Pharmacokinetics and Pharmacodynamics"),
@@ -100,8 +100,9 @@ for k, v in [
                         "simulated data."),
     ("Consent to participate", "Not applicable."),
     ("Data and code availability", "All parameter tables, simulation code and figure scripts "
-                                   "are provided with the submission; the model is deterministic "
-                                   "given its seeds."),
+                                   "are publicly available at "
+                                   "https://github.com/Benjaminotuya1/cns-mrna-lnp-feasibility-bounds; "
+                                   "the model is deterministic given its seeds."),
     ("Author contributions", "B.G.O. conceived the study, built the model, ran the analyses and "
                              "wrote the manuscript."),
     ("Use of AI tools", "No generative AI tool is credited with any part of the scientific "
