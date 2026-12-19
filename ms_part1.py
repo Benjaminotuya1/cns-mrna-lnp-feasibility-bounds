@@ -423,6 +423,8 @@ def methods(doc, N):
               "results, so that no number in a figure is typed by hand. Every value quoted in "
               "the text is injected programmatically from the results file at typesetting time, "
               "which removes the class of error in which a table is updated and the text is "
-              "not. The full package, including the earlier formulation retained as a "
-              "documented counter-example, is available at "
-              "https://github.com/Benjaminotuya1/cns-mrna-lnp-feasibility-bounds.")
+              "not. The complete package that generates every number, table and figure reported "
+              "here is publicly available at "
+              "https://github.com/Benjaminotuya1/cns-mrna-lnp-feasibility-bounds; the earlier, "
+              "incorrect two-factor formulation is retained as a documented counter-example in "
+              "the supplement rather than in the code.")

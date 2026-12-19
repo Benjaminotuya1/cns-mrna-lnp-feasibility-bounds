@@ -79,9 +79,9 @@ def build():
 
     para(doc, "I believe the work fits the journal's readership because the model is deliberately "
               "small, fully specified, and reported with its priors. Every number is written "
-              "programmatically from the results file, the code is supplied with the submission "
-              "and will be deposited in a public repository on acceptance, and the earlier, "
-              "incorrect version of the calculation is retained and audited in the supplement "
+              "programmatically from the results file, the full reproduction package is publicly "
+              "available at github.com/Benjaminotuya1/cns-mrna-lnp-feasibility-bounds, and the "
+              "earlier, incorrect version of the calculation is retained and audited in the supplement "
               "rather than quietly deleted, so reviewers can check the arithmetic line by line. "
               "The submission comprises the manuscript (abstract 247 words; six figures, five "
               "tables), the online supplement with fifteen supplementary tables (S1\u2013S15), a "
