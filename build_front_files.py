@@ -67,6 +67,8 @@ paras = [p.text.strip() for p in src.paragraphs]
 i = next(k for k, t in enumerate(paras) if t == "Abstract")
 ABSTRACT = paras[i + 1]
 WORDS = len(ABSTRACT.split())
+_wc_line = next((t for t in paras if t.startswith("Word count:")), "")
+MAIN_WORDS = _wc_line.split("main text ")[1].split(" ")[0] if "main text " in _wc_line else "10,800"
 
 # ---------------------------------------------------------------- title page
 d = new_doc()
@@ -81,7 +83,7 @@ for k, v in [
     ("Article type", "Original research (modelling and simulation)"),
     ("Running title", "Mass balance of CNS mRNA-LNP delivery"),
     ("Keywords", KEYWORDS),
-    ("Word count", f"abstract {WORDS}; main text 11,216 (excluding tables, figure legends "
+    ("Word count", f"abstract {WORDS}; main text {MAIN_WORDS} (excluding tables, figure legends "
                    "and references)"),
     ("Display items", "6 figures, 5 tables in the main text; 15 supplementary tables"),
     ("Target journal", "Journal of Pharmacokinetics and Pharmacodynamics"),
@@ -105,9 +107,10 @@ for k, v in [
                                    "the model is deterministic given its seeds."),
     ("Author contributions", "B.G.O. conceived the study, built the model, ran the analyses and "
                              "wrote the manuscript."),
-    ("Use of AI tools", "No generative AI tool is credited with any part of the scientific "
-                        "content; all numerical results are reproducible from the supplied "
-                        "code."),
+    ("Use of artificial intelligence", "AI-assisted tools were used to draft and edit code "
+                                       "and language. The author verified every equation, "
+                                       "parameter, numerical output and citation, and takes "
+                                       "full responsibility for the content."),
 ]:
     p = d.add_paragraph()
     p.paragraph_format.space_after = Pt(4)
@@ -121,9 +124,7 @@ d.save(os.path.join(SUB, "00a_Title_Page.docx"))
 d = new_doc()
 body(d, TITLE, bold=True, size=12, align="left", after=10)
 head(d, "Abstract")
-body(d, ABSTRACT)
-body(d, f"Abstract length: {WORDS} words (limit 150\u2013250).", size=9, italic=True,
-     align="left", after=10)
+body(d, ABSTRACT, after=10)
 head(d, "Keywords")
 body(d, KEYWORDS, after=6)
 d.save(os.path.join(SUB, "00b_Abstract.docx"))
@@ -131,10 +132,10 @@ d.save(os.path.join(SUB, "00b_Abstract.docx"))
 # ---------------------------------------------------------------- highlights
 HIGHLIGHTS = [
     "One mass convention makes five CNS mRNA-LNP routes directly comparable.",
-    "Median human microglial exposure spans 150 to 21,000 copies per cell.",
-    "Coverage needs about 23 mRNA molecules per cell; delivery beats yield below \u03bb = 1.",
+    "Median human microglial exposure spans 152 to 21,430 copies per cell.",
+    "Coverage needs ~23 mRNA molecules/cell; delivery beats yield above \u03bb = 1.",
     "Past half-saturation, extra dose buys liver exposure, not brain exposure.",
-    "For go/no-go, single-cell counts beat biodistribution: 27 versus 10 error points.",
+    "For go/no-go, single-cell counts beat biodistribution: 27 vs 10 error pts.",
 ]
 for h in HIGHLIGHTS:
     assert len(h) <= 85, (len(h), h)
@@ -145,8 +146,6 @@ for h in HIGHLIGHTS:
     p = d.add_paragraph(style="List Bullet")
     p.add_run(h)
     p.paragraph_format.space_after = Pt(6)
-body(d, f"All five highlights are \u2264 85 characters ({max(len(h) for h in HIGHLIGHTS)} max), "
-        "the Elsevier convention.", size=9, italic=True, align="left")
 d.save(os.path.join(SUB, "00c_Highlights.docx"))
 
 # ---------------------------------------------------------------- graphical abstract

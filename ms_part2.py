@@ -12,69 +12,46 @@ def results(doc, N):
     h1(doc, "3 Results", page_break=True)
 
     h2(doc, "3.1 One convention, five routes, two species")
-    para(doc, "Five routes were simulated in human whole brain with microglia as the target "
-              "population (Table 1 for priors, Table 2 for results). Median peak expression "
-              f"spanned more than two orders of magnitude, from {N.med('Intranasal')} copies per "
-              f"cell for intranasal delivery to {N.med('FUS-BBB + IV')} for focused ultrasound "
-              f"with intravenous LNP. The ordering was FUS-BBB > BBB-shuttle > ICV/IT > standard "
-              f"IV > intranasal, and the interquartile ranges of adjacent routes overlapped "
-              f"substantially: the BBB-shuttle range ({N.iqr('BBB-shuttle IV')}) and the ICV/IT "
-              f"range ({N.iqr('ICV/IT')}) are not distinguishable, and the 90% intervals of all "
-              f"five routes overlap pairwise. Reporting a single median per route would therefore "
-              f"overstate the resolution of the comparison, which is why every entry in Table 2 "
-              f"carries its interquartile range.")
+    para(doc, "In human whole brain with microglia as the target, median peak expression "
+              "spanned two orders of magnitude across the five routes, from "
+              f"{N.med('Intranasal')} copies per cell for intranasal delivery to "
+              f"{N.med('FUS-BBB + IV')} for focused ultrasound with intravenous LNP (Table 2). "
+              "The ordering was FUS-BBB > BBB-shuttle > ICV/IT > standard IV > intranasal, but "
+              "adjacent routes were not separable: the BBB-shuttle and ICV/IT interquartile "
+              "ranges overlap almost completely, and the 90% intervals of all five routes "
+              "overlap pairwise. A single median per route therefore overstates the resolution "
+              "of the comparison, which is why every entry in Table 2 carries its interval.")
 
-    para(doc, f"The probability of reaching 10,000 copies per cell separated the routes more "
-              f"sharply than the medians did: {N.p4('FUS-BBB + IV')}% for FUS-BBB, "
+    para(doc, "Threshold-crossing probabilities separated the routes more sharply than the "
+              "medians, and they are the quantity a programme can use. The probability of "
+              f"reaching 10\u2074 copies per cell was {N.p4('FUS-BBB + IV')}% for FUS-BBB, "
               f"{N.p4('BBB-shuttle IV')}% for BBB-shuttle, {N.p4('ICV/IT')}% for ICV/IT, "
-              f"{N.p4('Standard IV')}% for standard IV and {N.p4('Intranasal')}% for intranasal. "
-              f"The ordering is the same, but the quantity is different in kind: a 53% "
-              f"probability means that under the stated priors the outcome is closer to a coin "
-              f"toss than to a design specification, and no amount of reformatting turns it into "
-              f"one. Standard IV reached 1,000 copies per cell in {N.p3('Standard IV')}% of draws "
-              f"but 10,000 in {N.p4('Standard IV')}%, a 23-fold change in probability across a "
-              f"single decade of threshold; intranasal fell from {N.p3('Intranasal')}% to "
-              f"{N.p4('Intranasal')}%. Threshold-conditional statements of this kind are the "
-              f"honest output of a model whose parameters are this uncertain.")
+              f"{N.p4('Standard IV')}% for standard IV and below 0.01% for intranasal. The "
+              "ordering is unchanged, but a 53% probability is closer to a coin toss than to a "
+              "design specification, so the useful statement is conditional on the threshold: "
+              f"standard IV clears 10\u00b3 in {N.p3('Standard IV')}% of draws and 10\u2074 in "
+              f"{N.p4('Standard IV')}%. Taking neurons instead of microglia lowers every value "
+              "by the 8.6-fold abundance ratio \u2014 a median of "
+              f"{N.med('BBB-shuttle IV', 'human_wb_ne')} copies per cell for BBB-shuttle against "
+              f"{N.p4('BBB-shuttle IV', 'human_wb_ne')}% of draws above 10\u2074 \u2014 so a "
+              "neuronal target is a larger denominator rather than a harder transport problem.")
 
-    para(doc, "Neurons, which outnumber microglia by a factor of 8.6 in the human brain, were "
-              f"correspondingly harder to reach: median peak expression was "
-              f"{N.med('Standard IV', 'human_wb_ne')} copies per cell for standard IV, "
-              f"{N.med('BBB-shuttle IV', 'human_wb_ne')} for BBB-shuttle, "
-              f"{N.med('Intranasal', 'human_wb_ne')} for intranasal, "
-              f"{N.med('FUS-BBB + IV', 'human_wb_ne')} for FUS-BBB and "
-              f"{N.med('ICV/IT', 'human_wb_ne')} for ICV/IT, with probabilities of 10⁴ copies per "
-              f"cell of {N.p4('Standard IV', 'human_wb_ne')}%, "
-              f"{N.p4('BBB-shuttle IV', 'human_wb_ne')}%, {N.p4('Intranasal', 'human_wb_ne')}%, "
-              f"{N.p4('FUS-BBB + IV', 'human_wb_ne')}% and {N.p4('ICV/IT', 'human_wb_ne')}%. "
-              "The factor relating the two cell types is fixed by their abundance ratio and by "
-              "the route-specific target-cell share, not by any property of the neurons "
-              "themselves; a neuronal target is therefore not a harder biological problem so much "
-              "as a larger denominator.")
-
-    para(doc, "Two structural results follow from equation (1) and do not depend on the "
-              "parameters. First, because E_w is linear in f_brain, a route that doubles brain "
-              "uptake doubles whole-brain per-cell exposure regardless of where in the brain the "
-              "material lands. Second, because E_w is inversely proportional to N, the "
-              "whole-brain mean is a statement about delivered mass per target cell and contains "
-              "no geometric information at all. Any conclusion of the form 'this route is better "
-              "because it is focal' is therefore a conclusion about local concentration, and it "
-              "must be stated in terms of \u03c6: the human reached-volume means were "
-              f"{N.med('Standard IV', 'human_focal')}, {N.med('BBB-shuttle IV', 'human_focal')}, "
-              f"{N.med('Intranasal', 'human_focal')}, {N.med('FUS-BBB + IV', 'human_focal')} and "
-              f"{N.med('ICV/IT', 'human_focal')} copies per cell for the five routes, in the same "
-              f"order, i.e. larger than the whole-brain means by factors of 1.0, 1.0, 11.7, 35.5 "
-              f"and 10.5 respectively.")
-
-    para(doc, "That factor of 10 to 35 for the focal routes is the entire quantitative content of "
-              "'focal advantage' in this model, and it is worth putting it in perspective. A "
-              "35-fold local gain is large, but it is bounded by 1/\u03c6 and therefore by "
-              "anatomy; it does not grow with dose, with formulation or with time. Diffuse "
-              "disease cannot be treated by a route that concentrates its material in 3% of the "
-              "organ, no matter how high the local concentration, because the other 97% receives "
-              "nothing. The two properties — how much enters the organ and how tightly it is "
-              "concentrated — are independent, and a route comparison that reports only one of "
-              "them is incomplete in a way that no statistical treatment can repair.")
+    para(doc, "Two results follow from equation (1) without reference to any parameter. "
+              "E_w is linear in f_brain and inversely proportional to N, so it measures "
+              "delivered mass per target cell and contains no geometry; a route that is "
+              "'better because it is focal' is making a claim about local concentration, which "
+              "must be stated through \u03c6. The human reached-volume means were "
+              f"{N.med('Standard IV', 'human_focal')}, "
+              f"{N.med('BBB-shuttle IV', 'human_focal')}, "
+              f"{N.med('Intranasal', 'human_focal')}, "
+              f"{N.med('FUS-BBB + IV', 'human_focal')} and "
+              f"{N.med('ICV/IT', 'human_focal')} copies per cell, larger than the whole-brain "
+              "means by factors of 1.0, 1.0, 11.7, 35.5 and 10.5. That factor \u2014 between "
+              "ten and thirty-five for the focal routes \u2014 is the whole of the focal "
+              "advantage: it is bounded by 1/\u03c6 and therefore by anatomy, and it does not "
+              "grow with dose, formulation or time. Concentration and total delivery are "
+              "independent, and a route reaching 3% of the organ leaves the other 97% "
+              "untreated however high the local value.")
 
     h2(doc, "3.2 The mouse-to-human difference is a ratio of priors")
     para(doc, "Mouse-to-human fold differences in median whole-brain per-cell exposure were "
@@ -87,7 +64,7 @@ def results(doc, N):
               f"penalty; the model produces a tenfold penalty for the systemic routes because "
               f"three other things change at the same time, and they partly cancel.")
 
-    para(doc, "The arithmetic is worth making explicit, because it is the answer to the question "
+    para(doc, "The arithmetic answers the question "
               "this literature keeps asking. Between the mouse and human parameterisations, the "
               "number of target cells rises by a factor of about 2,020 (microglia), which is the "
               "dominant term. The dose rises by a factor of about 511, and the sampled "
@@ -111,19 +88,19 @@ def results(doc, N):
               "quantified statement of a known anatomical argument, and it should be cited as "
               "such rather than as an independent prediction.")
 
-    para(doc, "Panel B of Figure 1 also shows the one route whose mouse-to-human ratio is close "
-              "to unity: FUS-BBB, at "
-              f"{N.fold('FUS-BBB + IV')}-fold. This small ratio is an artefact of the priors "
-              "rather than a biological result. The human FUS prior (0.5–3% of dose to "
-              "parenchyma inside the opened volume) and the mouse FUS prior (1.5–6% inside the "
-              "opened volume) are similar, so the model is effectively comparing the same uptake "
-              "efficiency at two cell counts, and the cell-count penalty is offset by the "
-              "tenfold higher human dose. Reporting '9.7-fold' as a translational cliff for FUS "
-              "would therefore be a category error; the correct statement is that the model's FUS "
-              "priors are similar across species and that the resulting ratio inherits that "
-              "similarity. I flag this explicitly because a reader who took the number at face "
-              "value would conclude that FUS translates better than BBB-shuttle, which the model "
-              "does not say.")
+    para(doc, "Panel B of Figure 1 also shows the route with the smallest mouse-to-human "
+              "whole-brain ratio: FUS-BBB, at "
+              f"{N.fold('FUS-BBB + IV')}-fold (and 0.73-fold inside the reached volume, where "
+              "the smaller human \u03c6 concentrates the dose further). That small ratio is an "
+              "artefact of the priors rather than a biological result. The human FUS prior "
+              "(0.5–3% of dose to parenchyma inside the opened volume) and the mouse FUS prior "
+              "(1.5–6% inside the opened volume) are similar, so the ~2,020-fold cell-count "
+              "penalty is largely offset by the ~511-fold higher human dose. Reporting '9.7-fold' "
+              "as a translational advantage for FUS would therefore be a category error; the "
+              "correct statement is that the model's FUS priors are similar across species and "
+              "that the resulting ratio inherits that similarity. We flag this explicitly because "
+              "a reader who took the number at face value would conclude that FUS translates "
+              "better than BBB-shuttle, which the model does not say.")
 
     h2(doc, "3.3 Timing is conserved, amplitude is not")
     para(doc, "Because the intracellular parameters are shared across routes and species, the "
@@ -141,119 +118,95 @@ def results(doc, N):
               "because fewer than half of the draws crossed that threshold. Standard IV and "
               "intranasal never sustained 1,000 copies per cell in the median draw.")
 
-    para(doc, "The practical reading is that route choice in this model is a choice of amplitude "
+    para(doc, "Route choice in this model is a choice of amplitude "
               "and not of timing. A formulation change that improves uptake does not shift the "
               "time course; a change in mRNA or protein stability does, and does so "
-              "asymmetrically. Doubling the mRNA half-life raised peak protein by a factor of "
-              f"{N.elast('t_half_mrna', 'pmax_fold')} but 7-day exposure by "
-              f"{N.elast('t_half_mrna', 'auc_fold')}; doubling protein half-life raised peak by "
-              f"{N.elast('t_half_prot', 'pmax_fold')} and exposure by "
-              f"{N.elast('t_half_prot', 'auc_fold')}. Neither is a substitute for delivering more "
+              "asymmetrically. Evaluated at the geometric mean of the log-uniform priors, "
+              "doubling the mRNA half-life raised peak protein by a factor of 1.49 but 7-day "
+              "exposure by 1.89; doubling protein half-life raised peak by 1.26 and exposure "
+              "by 1.69 (Table S7). Neither is a substitute for delivering more "
               "mRNA: the five multiplicative levers — dose, brain uptake, target-cell share, "
-              f"escape efficiency and translation rate — each produced an exactly two-fold change "
+              "escape efficiency and translation rate — each produced an exactly two-fold change "
               "in both peak and exposure when doubled, as they must in a linear cascade. The "
               "asymmetry between amplitude levers and duration levers is the quantitative reason "
               "why dosing interval and dose level are not interchangeable in protocol design.")
 
     h2(doc, "3.4 The hepatic cost of brain delivery")
-    para(doc, "Per-cell exposure says nothing about what the liver had to absorb to produce it. "
-              f"The liver-to-brain exposure ratio differed by three orders of magnitude across "
-              f"routes (Figure 3): {N.lber('Standard IV')} (IQR {N.lber_iqr('Standard IV')}) for "
-              f"standard IV, {N.lber('BBB-shuttle IV')} ({N.lber_iqr('BBB-shuttle IV')}) for "
-              f"BBB-shuttle, {N.lber('FUS-BBB + IV')} ({N.lber_iqr('FUS-BBB + IV')}) for FUS-BBB, "
-              f"{N.lber('Intranasal')} ({N.lber_iqr('Intranasal')}) for intranasal and "
-              f"{N.lber('ICV/IT')} ({N.lber_iqr('ICV/IT')}) for ICV/IT. The ordering is the "
-              f"reverse of the exposure ordering for the two most selective routes: intranasal "
-              f"delivery is hepatic-sparing precisely because it delivers so little, and ICV/IT "
-              f"achieves both moderate exposure and near-unity LBER because it bypasses the "
-              f"systemic circulation almost entirely.")
+    para(doc, "Per-cell exposure says nothing about what the liver pays for it. The "
+              "liver-to-brain exposure ratio spanned three orders of magnitude, from "
+              f"{N.lber('ICV/IT')} for ICV/IT to {N.lber('Standard IV')} for standard IV "
+              "(Figure 3, Table 3). The ordering is the reverse of the exposure ordering: "
+              "intranasal delivery is hepatic-sparing only because it delivers so little, while "
+              "ICV/IT combines moderate exposure with a near-unity ratio by bypassing the "
+              "systemic circulation.")
 
-    para(doc, "Combining the two axes gives the quantity that actually constrains a programme. "
-              f"The dose needed to place the median microglial cell at 10,000 copies per cell was "
-              f"{N.req_dose('Standard IV')} mg for standard IV, {N.req_dose('BBB-shuttle IV')} mg "
-              f"for BBB-shuttle, {N.req_dose('Intranasal')} mg for intranasal, "
-              f"{N.req_dose('FUS-BBB + IV')} mg for FUS-BBB and {N.req_dose('ICV/IT')} mg for "
-              f"ICV/IT. Multiplied by the hepatic fraction, these correspond to hepatic loads of "
-              f"{N.hep('Standard IV')}, {N.hep('BBB-shuttle IV')}, {N.hep('Intranasal')}, "
-              f"{N.hep('FUS-BBB + IV')} and {N.hep('ICV/IT')} mg, or "
-              f"{N.mtd('Standard IV')}×, {N.mtd('BBB-shuttle IV')}×, {N.mtd('Intranasal')}×, "
-              f"{N.mtd('FUS-BBB + IV')}× and {N.mtd('ICV/IT')}× the 47 mg hepatic MTD anchor. "
-              "Standard IV is the only route that cannot be pushed to the threshold at all "
-              "within the MTD; ICV/IT requires roughly one four-hundredth of it.")
-
-    para(doc, "The intranasal case deserves comment because it inverts the usual framing. Its "
-              f"required dose ({N.req_dose('Intranasal')} mg) is larger than that of BBB-shuttle "
-              f"({N.req_dose('BBB-shuttle IV')} mg) even though its LBER is fourteen-fold lower, "
-              "because so little of an intranasal dose reaches the brain that a large dose is "
-              "needed to compensate, and the liver sees only a small fraction of that large dose. "
-              "The route is therefore 'safe' in the narrow hepatic sense and simultaneously "
-              "inadequate, which is a good illustration of why LBER alone is not a decision "
-              "variable. A route must first deliver mass and then deliver it cheaply; intranasal "
-              "delivery fails the first test and passes the second.")
+    para(doc, "The mass the brain must receive is close to route-independent, 0.10\u20130.22 mg "
+              "across the five routes at the same per-cell target (Table 3); what differs is the "
+              "dose required to deliver it and therefore the fraction metabolised. For standard "
+              f"IV the resulting hepatic load was {N.hep('Standard IV')} mg, "
+              f"{N.mtd('Standard IV')} times the 47 mg anchor, so the route cannot reach the "
+              f"threshold at all; the corresponding multiples were {N.mtd('BBB-shuttle IV')}, "
+              f"{N.mtd('FUS-BBB + IV')}, {N.mtd('Intranasal')} and {N.mtd('ICV/IT')} for "
+              "BBB-shuttle, FUS-BBB, intranasal and ICV/IT. Intranasal shows why the ratio alone "
+              f"is not a decision variable: its required dose ({N.req_dose('Intranasal')} mg) "
+              f"exceeds that of BBB-shuttle ({N.req_dose('BBB-shuttle IV')} mg) at a "
+              "fourteen-fold lower ratio, because so little of an intranasal dose reaches the "
+              "brain. It passes the hepatic test and fails the delivery test.")
 
     h2(doc, "3.5 Feasibility is a curve, not a region")
-    para(doc, "Because peak expression depends on f_brain and on escape efficiency only through "
-              "their product at fixed dose, the iso-feasibility contours in Figure 4 are "
-              "hyperbolae. The probability of reaching 10,000 copies per cell was 50% along a "
-              f"curve on which the product f_brain × \u03b7 lay between "
-              f"{N.iso('p50')[0]} and {N.iso('p50')[1]} (as fractions of dose and of endocytosed "
-              f"material respectively), and 90% along a curve on which it lay between "
-              f"{N.iso('p90')[0]} and {N.iso('p90')[1]}. Moving from 50% to 90% confidence "
-              "therefore costs a factor of about 2.6 in the product, which is a much more useful "
-              "statement for a formulation team than a single 'required' value: it says that the "
-              "difference between a coin flip and a design specification is roughly a tripling of "
-              "the combined transport-and-escape efficiency. Table S6 gives the bounds along both "
-              "contours.")
+    para(doc, "Because peak expression depends on brain uptake and escape efficiency only "
+              "through their product at fixed dose, the iso-feasibility contours in Figure 4 "
+              "are straight lines on log\u2013log axes (hyperbolae in linear space). The "
+              "probability of reaching 10,000 copies per cell was 50% where "
+              f"that product lay between {N.iso('p50')[0]} and {N.iso('p50')[1]}, and 90% where "
+              f"it lay between {N.iso('p90')[0]} and {N.iso('p90')[1]}; moving from 50% to 90% "
+              "confidence costs a factor of about 2.6. That is the actionable form of the "
+              "result: the distance between a coin flip and a design specification is a "
+              "tripling of combined transport and escape efficiency. Table S6 gives the bounds "
+              "along both contours.")
 
-    para(doc, "The empirical boxes in Figure 4 locate the two systemic routes on that surface. "
-              "Standard IV sits in the low-probability region, with essentially the whole box "
-              "below 20%. BBB-shuttle straddles the 50% contour and clips the 90% contour at its "
-              "upper corner, which is a graphical restatement of the "
-              f"{N.p4('BBB-shuttle IV')}% figure in Table 2. Neither box reaches the region in "
-              "which every draw succeeds, and the boxes are large: the uncertainty in the answer "
-              "is comparable to the distance between the two routes.")
+    para(doc, "The empirical boxes in Figure 4 place the two systemic routes on that surface. "
+              "Standard IV lies almost entirely below 20%. BBB-shuttle straddles the 50% "
+              f"contour and clips the 90% contour at its upper corner, restating the "
+              f"{N.p4('BBB-shuttle IV')}% of Table 2 graphically. Neither box reaches the region "
+              "in which every draw succeeds, and each box is as wide as the distance between "
+              "the routes, so the uncertainty in the answer is of the same order as the effect "
+              "being compared.")
 
     h2(doc, "3.6 Variance belongs to the priors, not to the model")
-    para(doc, "Table 4 reports the variance decomposition twice. Under the priors actually used, "
-              "the analytic first-order indices follow equation (8) exactly: for BBB-shuttle, "
-              f"dose and translation rate each carried {N.s1('BBB-shuttle IV', 'dose')} of the "
+    para(doc, "Table 4 and Figure 5A report the decomposition under the priors actually used. "
+              "The analytic first-order indices follow equation (8) exactly: for BBB-shuttle, dose "
+              f"and translation rate each carried {N.s1('BBB-shuttle IV', 'dose')} of the "
               f"variance, brain uptake {N.s1('BBB-shuttle IV', 'f_brain')}, escape "
               f"{N.s1('BBB-shuttle IV', 'eta_esc')}, target-cell share "
               f"{N.s1('BBB-shuttle IV', 'f_cell')} and the two half-lives "
               f"{N.s1('BBB-shuttle IV', 't_half_mrna')} and "
-              f"{N.s1('BBB-shuttle IV', 't_half_prot')}. These numbers are a restatement of the "
-              "prior widths, since the ratio of any two equals the ratio of their squared "
-              "log-widths. The Jansen total indices agreed with them to within 2% "
-              f"({N.st('BBB-shuttle IV', 'f_brain')} versus "
-              f"{N.s1('BBB-shuttle IV', 'f_brain')} for brain uptake), which is what a correct "
-              "implementation of a purely multiplicative model should produce.")
+              f"{N.s1('BBB-shuttle IV', 't_half_prot')}. Among the five multiplicative inputs "
+              "the ratio of any two equals the ratio of their squared log-widths, so these shares "
+              "restate the prior widths rather than any property of the model. The Jansen total "
+              f"indices agreed to within 2% ({N.st('BBB-shuttle IV', 'f_brain')} against "
+              f"{N.s1('BBB-shuttle IV', 'f_brain')} for brain uptake), as a correct "
+              "implementation of a multiplicative model should.")
 
-    para(doc, "The first-order Saltelli estimator did not agree as well, and the discrepancy is "
-              f"instructive: for BBB-shuttle it returned {N.d['sensitivity']['BBB-shuttle IV']['saltelli_S1']['f_brain']:.3f} "
-              f"for brain uptake against an analytic {N.s1('BBB-shuttle IV', 'f_brain')}, a 32% "
-              "underestimate, and it overestimated dose by a similar margin. The first-order "
-              "estimator is known to be biased at finite sample size when the output distribution "
-              "is skewed, and it is the estimator most often used in this literature. I report "
-              "the analytic values as primary and the sampled values as a check, and I note that "
-              "a table of 'Sobol first-order indices' computed this way at moderate sample sizes "
-              "should not be interpreted to three significant figures.")
+    para(doc, "The first-order Saltelli estimator did not. For BBB-shuttle it returned "
+              f"{N.d['sensitivity']['BBB-shuttle IV']['saltelli_S1']['f_brain']:.3f} against an "
+              f"analytic {N.s1('BBB-shuttle IV', 'f_brain')}, a 32% underestimate, and it "
+              "overestimated dose by a similar margin. That estimator is biased at finite "
+              "sample size when the output distribution is skewed, and it is the one most often "
+              "used in this literature. Sampled first-order indices at moderate sample sizes "
+              "should therefore not be read to three significant figures; we report the "
+              "analytic values as primary and the sampled values as a consistency check.")
 
-    para(doc, "The more interesting result is in the right-hand column of Table 4 and panel B of "
-              "Figure 5. Narrowing every prior to a within-route spread — 2\u00d7 for dose, "
+    para(doc, "Narrowing every prior to a within-route replicate spread \u2014 2\u00d7 for dose, "
               "brain uptake, half-lives and \u03c6, 1.5\u00d7 for target-cell share and escape, "
-              "3\u00d7 for translation rate, a spread characteristic of replicate measurements "
-              "rather than of the literature — changed the ranking completely: translation "
-              f"rate rose to {N.s1_narrow('Standard IV', 'k_trans')} of the variance for standard "
-              f"IV and {N.s1_narrow('BBB-shuttle IV', 'k_trans')} for BBB-shuttle, while dose and "
-              f"brain uptake fell to {N.s1_narrow('Standard IV', 'dose')} and "
-              f"{N.s1_narrow('Standard IV', 'f_brain')}. The parameter that ranked first under "
-              "wide priors ranked fourth under narrow ones. This is the central methodological "
-              "point of the paper: in a model whose inputs are this uncertain, a variance "
-              "decomposition ranks the analyst's ignorance at least as much as it ranks the "
-              "biology, and a ranking presented without its priors is uninterpretable. The "
-              "elasticity column, which is prior-free, is the appropriate tool for asking which "
-              "lever an experimentalist should pull; the variance decomposition answers a "
-              "different question, namely where to spend the next measurement.")
+              "3\u00d7 for translation rate \u2014 reorders the ranking (Table 4, Figure 5B). "
+              f"Translation rate rises to {N.s1_narrow('Standard IV', 'k_trans')} of the variance "
+              f"for standard IV and {N.s1_narrow('BBB-shuttle IV', 'k_trans')} for BBB-shuttle, "
+              f"while dose and brain uptake fall to {N.s1_narrow('Standard IV', 'dose')} and "
+              f"{N.s1_narrow('Standard IV', 'f_brain')}. A parameter that ranked first under "
+              "wide priors ranks fourth under narrow ones. In a model whose inputs are this "
+              "uncertain, a variance decomposition ranks the analyst's ignorance at least as "
+              "much as it ranks the parameters.")
 
     h2(doc, "3.7 Heterogeneity and repeat dosing")
     para(doc, "Superimposing log-normal cell-to-cell variation with \u03c3 = 1.0 reduced the "
@@ -290,8 +243,8 @@ def results(doc, N):
               "says. The ratio of focal to whole-brain exposure equalled 1/\u03c6 to four "
               "significant figures for every route, as equation (3) requires. The elasticity "
               "table returned exactly 2.00 for the five multiplicative levers and non-integer "
-              f"values for the two half-lives ({N.elast('t_half_mrna', 'pmax_fold')} and "
-              f"{N.elast('t_half_prot', 'pmax_fold')}), confirming that the linearity assumption "
+              "values for the two half-lives (1.49 and 1.26 at the geometric-mean centre, "
+              "Table S7), confirming that the linearity assumption "
               "used to compute required dose is exact rather than approximate. Finally, route "
               "contrasts within a species were reproducible across the sensitivity and "
               "elasticity modules: BBB-shuttle exceeded standard IV by "
@@ -322,8 +275,10 @@ def discussion(doc, N):
               "how much of the organ a route reaches enters exactly once, as a concentration of "
               "that mass; and the familiar hierarchy of CNS delivery routes is therefore a "
               "hierarchy of assumed uptake fractions rather than of anatomy. Each statement is "
-              "trivial once written down. Their combination is not, because the literature "
-              "routinely violates the second and rarely states the third.")
+              "trivial once written down. Their combination is not, because route-comparison "
+              "models can easily violate the second unless the convention is fixed explicitly "
+              "(as documented in our own legacy audit, Table S3), and experimental reports rarely "
+              "supply the denominator required by the third.")
 
     para(doc, "The consequences for reporting are concrete. A study that gives 'X% of the dose "
               "reached the brain' and separately 'local concentration was Y-fold higher than the "
@@ -341,7 +296,7 @@ def discussion(doc, N):
               "penalty is a serious obstacle; the three-thousand-fold penalty implied by brain "
               "mass alone would rule out the enterprise. The difference between those claims is "
               "the difference between a field that needs better formulations and one that needs a "
-              "different route of administration. It should also be said plainly that the "
+              "different route of administration. The "
               "eleven-fold figure is a property of the priors: the mouse uptake prior is about "
               "twice as generous as the human one, and the number moves with it. The structure of "
               "the calculation is the contribution; the multiplier is not.")
@@ -350,7 +305,7 @@ def discussion(doc, N):
               "direction and fragile in magnitude. Direction: for a diffuse cortical target, "
               "intranasal LNP delivery cannot supply the required mass, because the human "
               "olfactory route is anatomically small and the delivered dose is device-limited "
-              "[36\u201338]; intranasal LNP work is well established for respiratory epithelium "
+              "[40\u201342]; intranasal LNP work is well established for respiratory epithelium "
               "[44], which is a different problem from reaching parenchyma. Magnitude: the "
               "469-fold figure rests on priors that differ between species for partly anatomical "
               "and partly technological reasons, and a mucoadhesive device that doubled human "
@@ -375,7 +330,7 @@ def discussion(doc, N):
               "which makes all five multiplicative levers exactly equivalent per doubling, is the "
               "more useful guide to experiment.")
 
-    para(doc, "The hepatic axis deserves more attention than it usually receives. LBER varied "
+    para(doc, "LBER varied "
               f"from {N.lber('ICV/IT')} to {N.lber('Standard IV')} across routes, a range no "
               "formulation optimisation can close because it is set by where the dose goes. For a "
               "chronic CNS indication the question is not whether a route can reach 10,000 copies "
@@ -392,6 +347,16 @@ def discussion(doc, N):
     from ms_numbers import Extra
     from ms_v3_addons import discussion_insert
     discussion_insert(doc, N, Extra())
+
+    para(doc, "Two observations would falsify the central claim. The first is a route whose "
+              "required parenchymal mass falls outside the 0.10\u20130.22 mg computed here at the "
+              "same per-cell target; because that invariance follows from the cancellation of "
+              "f_brain in equation (1), an exception would mean uptake is not proportional to "
+              "dose — receptor saturation, or a shuttle whose efficiency depends on plasma "
+              "concentration. The second is a systemic route with a measured liver-to-brain ratio "
+              "an order of magnitude below the prior used here, since the hepatic conclusion "
+              "rests on that ratio and not on the dose. Neither has been measured; both are "
+              "measurable in a single rodent study with organ-level mRNA quantification.")
 
     para(doc, "Several limitations bound these conclusions, and most are structural. There is no "
               "plasma compartment, so saturable transcytosis, dose-dependent clearance and the "
@@ -446,9 +411,9 @@ def discussion(doc, N):
         "When reporting sensitivity indices, state the priors and repeat the analysis under "
         "narrowed ones; if the ranking is not stable, say so.",
     ])
-    para(doc, "None of these practices requires new data. Each of them would have changed the "
-              "conclusions of at least one published analysis in this field, including the "
-              "earlier version of my own.", space_after=10)
+    para(doc, "None of these practices requires new data. Each of them would make "
+              "cross-route comparisons auditable and would have prevented the convention error "
+              "documented in the earlier version of our own model.", space_after=10)
 
 
 def conclusion(doc, N):
@@ -531,12 +496,12 @@ def tables(doc, N):
     rows = []
     for r in routes:
         rows.append([r, f"{N.lber(r)} ({N.lber_iqr(r)})", N.req_dose(r), N.hep(r),
-                     f"{N.human(r)['median_brain_mg']:.3g}", N.mtd(r)])
+                     f"{N.human(r)['median_brain_mg']:.3f}", N.mtd(r)])
     table(doc,
           "**Table 3.** Hepatic cost of achieving 10\u2074 copies per cell in the median human "
           "microglial cell.",
           ["Route", "Liver-to-brain\nexposure ratio (IQR)", "Dose needed,\nmg",
-           "Hepatic load,\nmg", "Brain mass\ndelivered, mg", "Fold of\n47 mg MTD"],
+           "Hepatic load,\nmg", "Brain mass needed\nin parenchyma, mg", "Fold of\n47 mg MTD"],
           rows, [3.2, 4.0, 2.6, 2.4, 2.6, 2.2], size=8.5,
           note="The 47 mg anchor corresponds to a 1 mg/kg intravenous dose in a 70 kg adult with "
                "67% hepatic sequestration. The dose needed is computed per draw from the "
@@ -570,8 +535,12 @@ def tables(doc, N):
           ["Route", "Input", "log\u2081\u2080 width\nof prior", "Analytic S\u2081",
            "Jansen S\u1d40", "S\u2081, narrowed\npriors"],
           rows, [2.7, 4.0, 2.6, 2.6, 2.6, 2.8], size=8, page_break=True,
-          note="Analytic S\u2081 follows equation (8) and is exact for this model structure; it "
-               "equals the squared log-width divided by the sum of squared log-widths. Jansen "
+          note="Analytic S\u2081 follows equation (8): for the multiplicative inputs "
+               "(dose, brain uptake, target-cell share, escape efficiency, translation rate, "
+               "and \u03c6 where applicable) it equals the squared log-width divided by total "
+               "variance in log\u2081\u2080 peak protein; for the two half-lives, which enter "
+               "through the kinetic shape with local log-elasticity \u03b1_j < 1, the squared "
+               "log-width is weighted by \u03b1_j\u00b2. Jansen "
                "S\u1d40 is the total index estimated with 16,384 base samples (equation 9). The "
                "final column repeats the decomposition with every input restricted to a "
                "within-route spread: dose 2×, brain uptake 2×, target-cell share 1.5×, escape 1.5×, "
@@ -621,20 +590,22 @@ def figure_legends(doc, N):
          "function of brain parenchymal delivery (%ID) and cytosolic endosomal escape (%), at a "
          "fixed 35 mg intravenous dose and 15% target-cell share. White and black curves are the "
          "50% and 90% contours; because peak expression depends on the product of the two axes, "
-         "these are hyperbolae, and the product along each contour is reported in the text. "
+         "these appear as straight lines on log\u2013log axes (hyperbolae in linear space), and "
+         "the product along each contour is reported in the text. "
          "Dashed and solid boxes show the prior ranges of standard IV and BBB-shuttle delivery."),
         ("**Figure 5.** Where the variance comes from.",
          " (A) Analytic first-order indices (dark) and Jansen total indices (light) under the "
-         "priors used, for the standard IV and BBB-shuttle routes. Indices track prior width "
+         "priors used, for the BBB-shuttle route. Indices track prior width "
          "rather than biology. (B) The same decomposition with every prior narrowed to a "
          "within-route spread (2\u00d7, 1.5\u00d7 and 3\u00d7 as listed in the Table 4 note); grey "
          "bars repeat the wide-prior values for comparison. Translation rate becomes "
          "dominant, and the ranking obtained under wide priors does not survive."),
         ("**Figure 6.** Three consequences of the arithmetic.",
          " (A) Marginal brain gain per unit of additional hepatic load under saturating "
-         "transcytosis, (1 + D/K_m)\u207b\u00b2, with the quarter, ninth and sixteenth points "
-         "marked. (B) Closed-form probability that a target cell exceeds 10\u2074 copies per cell "
-         "(upper curve) or 10\u00b3 copies per cell (lower curve) as a function of the mean number "
+         "transcytosis, (1 + D/K_m)\u207b\u00b2, with the quarter and ninth points "
+         "marked. (B) Closed-form probability that a target cell exceeds 10\u00b3 copies per cell "
+         "(upper, dashed curve) or 10\u2074 copies per cell (lower, solid curve) as a function of "
+         "the mean number "
          "of mRNA molecules delivered, from Pr[Poisson(\u03bb) \u2265 \u03b8/G] with G = 439 copies "
          "of protein per molecule. The vertical line at \u03bb = 1 marks the break-even between "
          "improving delivery and improving yield; points show the five routes at their median "
@@ -690,7 +661,7 @@ REFERENCES = [
     "Levy ES, Yu J, Estevez A, Mao J, Liu L, Torres E, et al. A systematic approach for liposome and lipodisk preclinical formulation development by microfluidic technology. AAPS J. 2021;23(6):111. doi:10.1208/s12248-021-00651-4",
     "Wu S, Chang HY, Chowdhury EA, Huang HW, Shah DK. Investigation of antibody pharmacokinetics in the brain following intra-CNS administration and development of a PBPK model to characterize the data. AAPS J. 2024;26(2):29. doi:10.1208/s12248-024-00898-7",
     "Murata Y, Neuhoff S, Rostami-Hodjegan A, Takita H, Al-Majdoub ZM, Ogungbenro K. In vitro to in vivo extrapolation linked to physiologically based pharmacokinetic models for assessing the brain drug disposition. AAPS J. 2022;24(1):28. doi:10.1208/s12248-021-00675-w",
-    "Abbiati RA, Pourdehnad M, Carrancio S, Pierce DW, Kasibhatla S, McConnell M, et al. Quantitative systems pharmacology modeling of avadomide-induced neutropenia enables virtual clinical dose and schedule finding studies. AAPS J. 2021;23(5):103. doi:10.1208/s12248-021-00623-8",
+    "Zhang M, Van L, Amiji MM. Pharmacometric modeling of lipid nanoparticle-encapsulated mRNA therapeutics and vaccines: a systematic review. Mol Ther Nucleic Acids. 2025;36(3):102686. doi:10.1016/j.omtn.2025.102686",
     "Rafii MS, Tuszynski MH, Thomas RG, Barba D, Brewer JB, Rissman RA, et al. Adeno-associated viral vector (serotype 2)-nerve growth factor for patients with Alzheimer disease: a randomized clinical trial. JAMA Neurol. 2018;75(7):834-841. doi:10.1001/jamaneurol.2018.0233",
     "Mummery CJ, Mayorga AJ, Simmons A, Chow TW, Burgess B, Nguyen T, et al. The TREM2 agonistic antibody AL002 in early Alzheimer's disease: a phase 2 randomized trial. Nat Med. 2026;32(5):1708-1716. doi:10.1038/s41591-026-04273-1",
     "Wang S, Mustafa M, Yuede CM, Salazar SV, Kong P, Long H, et al. Anti-human TREM2 induces microglia proliferation and reduces pathology in an Alzheimer's disease model. J Exp Med. 2020;217(9):e20200785. doi:10.1084/jem.20200785",

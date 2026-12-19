@@ -122,7 +122,13 @@ summary["sensitivity"] = sens
 
 # ---------------------------------------------------------------- elasticities
 print("elasticities ...")
-ic_med = dict(te=2.5, eta=0.02, tm=16.0, kt=50.0, tp=42.0)
+ic_med = {k: float(np.sqrt(v[0] * v[1])) for k, v in (
+    ("te", M.INTRACELLULAR["t_half_endo_h"]),
+    ("eta", M.INTRACELLULAR["endo_escape"]),
+    ("tm", M.INTRACELLULAR["t_half_mrna_h"]),
+    ("kt", M.INTRACELLULAR["k_trans_h"]),
+    ("tp", M.INTRACELLULAR["t_half_prot_h"]),
+)}
 elas = {}
 for lever in ("dose", "f_brain", "f_cell", "eta_esc", "k_trans", "t_half_mrna", "t_half_prot"):
     pm, au = M.elasticity_2fold(1.0e4, ic_med, lever)

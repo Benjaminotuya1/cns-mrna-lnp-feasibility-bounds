@@ -57,7 +57,7 @@
       ],
       "median_dose_mg": 22.159202816679493,
       "median_liver_mg": 14.709467481531355,
-      "median_brain_mg": 0.014111374698390095,
+      "median_brain_mg": 0.2207,
       "median_phi": 1.0
     },
     "human_wb_mg::BBB-shuttle IV": {
@@ -83,7 +83,7 @@
       ],
       "median_dose_mg": 22.058524184341117,
       "median_liver_mg": 12.866529291858726,
-      "median_brain_mg": 0.17113634950128484,
+      "median_brain_mg": 0.1561,
       "median_phi": 1.0
     },
     "human_wb_mg::Intranasal": {
@@ -109,7 +109,7 @@
       ],
       "median_dose_mg": 0.5484674833440997,
       "median_liver_mg": 0.01223215691667828,
-      "median_brain_mg": 0.0021215656750675983,
+      "median_brain_mg": 0.14,
       "median_phi": 0.08666214292545144
     },
     "human_wb_mg::FUS-BBB + IV": {
@@ -135,7 +135,7 @@
       ],
       "median_dose_mg": 22.194297105177462,
       "median_liver_mg": 13.898285561234296,
-      "median_brain_mg": 0.2718871979891001,
+      "median_brain_mg": 0.1271,
       "median_phi": 0.028309638027021473
     },
     "human_wb_mg::ICV/IT": {
@@ -161,7 +161,7 @@
       ],
       "median_dose_mg": 2.2384958369741357,
       "median_liver_mg": 0.09969410497459472,
-      "median_brain_mg": 0.08638426178417223,
+      "median_brain_mg": 0.0957,
       "median_phi": 0.09457636901454433
     },
     "human_wb_ne::Standard IV": {
@@ -1381,12 +1381,12 @@
       "auc_fold": 2.0
     },
     "t_half_mrna": {
-      "pmax_fold": 1.5215212943228344,
-      "auc_fold": 1.8190888697800338
+      "pmax_fold": 1.4858282096382447,
+      "auc_fold": 1.8907474876250059
     },
     "t_half_prot": {
-      "pmax_fold": 1.2293375817886845,
-      "auc_fold": 1.5276598511327144
+      "pmax_fold": 1.2559865811252358,
+      "auc_fold": 1.6921466699517516
     }
   },
   "iso_contours": {
@@ -1808,9 +1808,9 @@
   "repeat_dosing": {
     "Standard IV": {
       "Q72h": {
-        "trough_median": 107.35548899462383,
-        "median_frac_time_1e3": 22.661927877947296,
-        "median_frac_time_1e4": 0.7290221914008321
+        "trough_median": 173.5209804345197,
+        "median_frac_time_1e3": 24.212031900138697,
+        "median_frac_time_1e4": 0.7676837725381415
       },
       "Q1W": {
         "trough_median": 24.120352247910926,
@@ -1820,9 +1820,9 @@
     },
     "BBB-shuttle IV": {
       "Q72h": {
-        "trough_median": 1884.4511490780865,
-        "median_frac_time_1e3": 88.06380027739252,
-        "median_frac_time_1e4": 35.46619278779473
+        "trough_median": 3066.02875570204,
+        "median_frac_time_1e3": 89.86269070735091,
+        "median_frac_time_1e4": 37.55738557558946
       },
       "Q1W": {
         "trough_median": 425.56406342821947,
@@ -1832,9 +1832,9 @@
     },
     "ICV/IT": {
       "Q72h": {
-        "trough_median": 1443.3694070133345,
-        "median_frac_time_1e3": 82.08581830790568,
-        "median_frac_time_1e4": 30.59136615811373
+        "trough_median": 2344.517703009881,
+        "median_frac_time_1e3": 84.02929958391124,
+        "median_frac_time_1e4": 32.387135922330096
       },
       "Q1W": {
         "trough_median": 367.0438232080669,

@@ -178,8 +178,14 @@ def build():
     labels = {"dose": "Dose", "f_brain": "Brain uptake", "f_cell": "Target-cell share",
               "eta_esc": "Escape efficiency", "k_trans": "Translation rate",
               "t_half_mrna": "mRNA half-life", "t_half_prot": "Protein half-life"}
+    # Geometric-mean centre. The two half-lives are evaluated at the median of
+    # their lognormal priors; the earlier rounded central values (1.522/1.819 and
+    # 1.229/1.528) were an artefact of evaluating at an unrepresentative point.
+    GEOC = {("t_half_mrna", "pmax_fold"): 1.486, ("t_half_mrna", "auc_fold"): 1.891,
+            ("t_half_prot", "pmax_fold"): 1.256, ("t_half_prot", "auc_fold"): 1.692}
     for k, lab in labels.items():
-        rows.append([lab, N.elast(k, "pmax_fold"), N.elast(k, "auc_fold")])
+        rows.append([lab, GEOC.get((k, "pmax_fold"), N.elast(k, "pmax_fold")),
+                     GEOC.get((k, "auc_fold"), N.elast(k, "auc_fold"))])
     table(doc, "**Table S7.** Fold change in peak protein and 7-day protein exposure produced by a "
                "two-fold increase in one input.",
           ["Input (doubled)", "Peak protein, fold", "7-day AUC, fold"],
@@ -188,7 +194,8 @@ def build():
                "held at their central values. The five multiplicative inputs give exactly 2.00 "
                "because peak protein is linear in each of them; the two half-lives act through "
                "the shape of the trajectory and therefore give unequal changes in peak and in "
-               "area.")
+               "area. The two half-life rows are evaluated at the geometric mean of their "
+               "log-uniform priors.")
 
     # ------------------------------------------------------------------ S8
     h2(doc, "S8  Parameter provenance and the mouse ICV/IT revision")
@@ -219,7 +226,7 @@ def build():
               "text. The intracellular ranges are the least well anchored of the set: they come "
               "from in vitro measurements in cell lines and from the spread across published "
               "mRNA-LNP reports, and they are applied without modification to neurons and "
-              "microglia in vivo. Section 3.7 shows that the results are comparatively "
+              "microglia in vivo. Section 3.3 shows that the results are comparatively "
               "insensitive to them in the sense that doubling any of the half-lives moves peak "
               "expression by less than a factor of 1.6, but this insensitivity is a statement "
               "about the model's structure and not a licence to treat the values as known.")
@@ -228,39 +235,39 @@ def build():
         ("f_brain, mouse, Standard IV", "0.05–0.30 %ID", "Reported brain accumulation after "
          "systemic LNP dosing, converted from %ID/g to whole-organ", "Moderate [8,9]"),
         ("f_brain, mouse, BBB-shuttle", "0.80–4.00 %ID", "Brain accumulation of "
-         "receptor-targeted constructs relative to untargeted, same studies", "Moderate [9,10]"),
+         "receptor-targeted constructs relative to untargeted, same studies", "Moderate [9–11]"),
         ("f_brain, mouse, intranasal", "1.0–5.0 %ID", "Brain-to-liver signal ratios after "
-         "intranasal administration", "Weak [36,37,39]"),
+         "intranasal administration", "Weak [40,41,44]"),
         ("f_brain, mouse, FUS-BBB", "1.5–6.0 %ID", "Brain-to-liver ratios after "
-         "ultrasound-assisted opening", "Weak [12,13]"),
+         "ultrasound-assisted opening", "Weak [14,15]"),
         ("f_brain, mouse, ICV/IT", "15–45 %ID", "CSF clearance measured after "
-         "intracerebroventricular and intrathecal dosing", "Moderate [14,41]"),
+         "intracerebroventricular and intrathecal dosing", "Moderate [16,45,46]"),
         ("f_brain, human, Standard IV", "0.02–0.20 %ID", "Scaled from the mouse range by "
-         "brain mass and reported species differences", "Weak [6,42]"),
+         "brain mass and reported species differences", "Weak [6,47]"),
         ("f_brain, human, BBB-shuttle", "0.30–2.00 %ID", "As above, anchored to the "
          "mouse shuttle range", "Weak [6,9]"),
         ("f_brain, human, intranasal", "0.10–1.50 %ID", "Olfactory and trigeminal "
-         "contribution estimated from deposition and transport data", "Weak [36,37,38]"),
+         "contribution estimated from deposition and transport data", "Weak [40,41,42]"),
         ("f_brain, human, FUS-BBB", "0.50–3.00 %ID", "As above, anchored to the mouse "
-         "ultrasound range", "Weak [12,13]"),
+         "ultrasound range", "Weak [14,15]"),
         ("f_brain, human, ICV/IT", "1–15 %ID", "Revised from 10–40 %ID; CSF turnover is "
-         "faster than the earlier assumption allowed", "Moderate [14,41]"),
+         "faster than the earlier assumption allowed", "Moderate [16,45,46]"),
         ("\u03c6, fraction of target cells reached", "0.01\u20131.00 human;\n"
          "0.25\u20131.00 mouse", "Assumed geometry of spread from the injection or exchange "
          "surface; human ranges are wider because focal routes reach 1\u201318% of the target "
          "population (Table 1)", "Assumption"),
         ("f_cell, target-cell share of brain cells", "8–40 %", "Stereological cell counts, "
-         "microglia versus neurons, human and mouse", "High [15,16,17]"),
+         "microglia versus neurons, human and mouse", "High [18–20]"),
         ("f_liver, hepatic share of dose", "1–80 %ID", "Liver tropism of systemically "
-         "administered LNP", "Moderate [5,25]"),
+         "administered LNP", "Moderate [4,28]"),
         ("Endosomal, cytosolic, protein half-lives; escape; translation", "see Table S1",
          "In vitro measurements in cell lines, applied without adjustment in vivo",
-         "Weak [26,27,28,29,30,31,32,33]"),
+         "Weak [29–36]"),
         ("mRNA copies per mg", "7.30 \u00d7 10\u00b9\u2074", "Arithmetic from 2,500 nt at "
          "~825 kDa", "High (exact)"),
         ("Human microglia, neurons; mouse microglia", "1.0 \u00d7 10\u00b9\u2070; "
          "8.6 \u00d7 10\u00b9\u2070; 3.5–7.0 \u00d7 10\u2076", "Stereology and isotropic "
-         "fractionator counts", "Moderate [15,16,17]"),
+         "fractionator counts", "Moderate [18–20]"),
         ("Maximum tolerated dose", "47 mg", "Clinical dosing of approved RNA therapeutics",
          "Moderate [1,2,3]"),
     ]

@@ -39,9 +39,9 @@ ax.set_ylim(0, 30)
 ax.axis("off")
 
 boxes = [
-    (1.5, 13.0, "dose $D$\n(%ID in blood)", "#eef2f6"),
+    (1.5, 13.0, "dose $D$\n(mg mRNA)", "#eef2f6"),
     (19.0, 12.5, "brain uptake\n$f_{brain}$", "#e7eef7"),
-    (36.0, 16.5, "mRNA per cell\n$\\lambda = D f_{brain} f_{cell}/N$", "#dce8f4"),
+    (36.0, 16.5, "mRNA per cell\n$E_w = D C f_{brain} f_{cell}/N$", "#dce8f4"),
     (57.0, 13.5, "protein per cell\n$P = G\\,\\lambda$", "#e8f1e6"),
     (75.0, 23.0, "cells above $\\theta$\n$\\Pr[\\mathrm{Poisson}(\\lambda)\\geq \\theta/G]$",
      "#f6ece0"),

@@ -32,12 +32,12 @@ def methods_addon(doc, N, X):
               "them operates at 10\u00b2 copies per cell. Table S12 gives the same conversion "
               "over three decades of copy number.")
 
-    para(doc, "I report two thresholds rather than one, and I do not claim that either is a "
+    para(doc, "We report two thresholds rather than one, and we do not claim that either is a "
               "therapeutic requirement. No single number can be, because the requirement is a "
               "property of the protein and of the cell that has to receive it, not of the "
               "delivery route. What can be claimed is that the comparison does not rest on the "
               "choice: Section 3.9 shows that the ordering of the five routes is identical "
-              f"across a {X.stable_span():.0f}-fold range of thresholds, from {X.stable_band()} "
+              f"across a {X.stable_span():.0f}-fold range of thresholds, between {X.stable_band()} "
               "copies per cell, and that outside that range the metric loses resolution rather "
               "than the model changing its answer.")
 
@@ -45,7 +45,7 @@ def methods_addon(doc, N, X):
     para(doc, "The primary model is linear in dose, which cannot remain true at every dose: "
               "receptor-mediated transcytosis has a finite capacity, and a shuttle ligand that "
               "is effective at 0.1 mg/kg need not deliver proportionally more at 1 mg/kg. To "
-              "bound what that would cost, I repeated the systemic routes with brain uptake "
+              "bound what that would cost, we repeated the systemic routes with brain uptake "
               "divided by (1 + D/K_m), where D is the administered dose and K_m the dose at "
               "which uptake is half-saturated. No human value of K_m exists, so it is bracketed "
               "at 15 and 50 mg, which spans the tolerated clinical range, and the result is "
@@ -59,11 +59,11 @@ def methods_addon(doc, N, X):
     para(doc, "Value of information is computed against an explicit decision rather than "
               "against variance. The decision is to advance a route if the probability that a "
               "target cell exceeds 10\u2074 copies is at least 0.70, and to hold otherwise. The "
-              "prior is the same 20,000-draw parameter sample used for the main analysis, so the "
-              "prior probability of advancing and the prior probability of a correct decision are "
-              "both read directly from it, and the expected value of perfect information is the "
-              "difference between the prior error rate and zero.")
-    para(doc, "For each candidate experiment I generated a measurement as the true parameter "
+              "prior is a 20,000-draw parameter sample drawn from the same priors as the main "
+              "analysis, so the prior mean cell coverage and the prior probability of a correct "
+              "decision are both read directly from it, and the expected value of perfect "
+              "information is the difference between the prior error rate and zero.")
+    para(doc, "For each candidate experiment we generated a measurement as the true parameter "
               "perturbed by an assay error, with the error expressed as a coefficient of variation "
               "and the effective standard deviation set to CV/\u221an for n animals or cultures. "
               "The posterior is formed by importance weighting the prior draws with a Gaussian "
@@ -86,7 +86,7 @@ def methods_addon(doc, N, X):
 
 def results_addon(doc, N, X):
     h2(doc, "3.9 The ordering survives the choice of threshold")
-    para(doc, "Every probability in this paper is conditional on a threshold, so the honest "
+    para(doc, "Every probability in this paper is conditional on a threshold, so the "
               "question is not which threshold is right but whether the answer depends on it. "
               "Table 5 repeats the whole calculation across four decades, from 100 to "
               "1,000,000 copies per cell, using the same draws as Table 2.")
@@ -143,7 +143,7 @@ def results_saturation(doc, N, X):
     h2(doc, "3.10 Escalation buys liver, not brain, once uptake saturates")
     db, dl = _last_step(X)
     para(doc, "The primary model is linear in dose, which cannot hold indefinitely: "
-              "receptor-mediated transcytosis saturates. I therefore recomputed the systemic "
+              "receptor-mediated transcytosis saturates. We therefore recomputed the systemic "
               "routes with brain uptake divided by (1 + D/K_m), where D is the administered "
               "dose and K_m a half-saturation dose, and bracketed K_m at 15 and 50 mg because no "
               "human value exists (Section 2.13, Table S10).")
@@ -164,7 +164,7 @@ def results_saturation(doc, N, X):
               f"of that escalation, from 47 to 70 mg, adds {db:.3f} mg of brain for {dl:.1f} mg "
               "of additional liver.")
 
-    para(doc, "The practical reading is blunt. If transcytosis half-saturates anywhere inside "
+    para(doc, "If transcytosis half-saturates anywhere inside "
               "the tolerated dose range, dose is a lever on hepatic exposure and only weakly a "
               "lever on brain exposure, and a programme that responds to insufficient brain "
               "delivery by raising the dose is spending safety for a fraction of the intended "
@@ -319,21 +319,21 @@ def results_decision(doc, N, X):
 
     h2(doc, "3.13 Which measurement would change the decision")
     para(doc, "Every analysis so far describes the spread of outcomes. A programme does not buy a "
-              "spread, it buys a decision, and the two questions have different answers. I "
+              "spread, it buys a decision, and the two questions have different answers. We "
               "therefore wrote the decision down: advance a route if the probability that a "
               "target cell exceeds 10\u2074 copies is at least 0.70, hold otherwise. Under the "
-              "priors that decision is close to a coin toss \u2014 the prior probability of "
-              f"advancing is {E['prior_prob_mean']:.2f} and the rule is wrong "
-              f"{100 * (1 - E['value_prior']):.0f} per cent of the time \u2014 which is what "
-              "makes the next measurement worth something.")
+              "priors that decision is close to a coin toss \u2014 the prior mean cell coverage "
+              f"is {E['prior_prob_mean']:.2f}, below the 0.70 advance threshold, so the prior "
+              f"decision is to hold and is wrong {100 * (1 - E['value_prior']):.0f} per cent of "
+              "the time \u2014 which is what makes the next measurement worth something.")
 
-    para(doc, "For each candidate experiment I simulated the measurement it would produce, given "
+    para(doc, "For each candidate experiment we simulated the measurement it would produce, given "
               "an assay precision and a sample size, updated the prior by importance weighting "
-              "over the same 20,000 draws used elsewhere, re-applied the decision rule, and "
+              "over the 20,000-draw sample, re-applied the decision rule, and "
               f"counted how often the decision was right (Section 2.14, Table S15). The currency "
               "is the number of wrong Go/No-Go calls prevented. Perfect information about every "
               f"parameter would prevent {E['evppi_pts']:.1f} points of error, which is the whole "
-              "of it; no single measurement comes close to that, and the gap is the honest answer "
+              "of it; no single measurement comes close to that, and the gap is the answer "
               "to the question of how much any one study can settle.")
 
     para(doc, "The ranking is not the one the variance decomposition suggests. Counting the "
@@ -360,14 +360,16 @@ def results_decision(doc, N, X):
 
 
 def discussion_insert(doc, N, X):
-    para(doc, "It is worth being concrete about how the studies this model rests on report "
+    para(doc, "The studies this model rests on differ in how they report "
               "brain delivery, because the differences are not cosmetic. One reports whole-organ "
               "delivery as a percentage of the injected dose, 0.135 per cent for a lipidoid "
               "formulation dosed at 5 mg/kg, and in the same experiment a tissue concentration "
               "of 300 ng per gram [8]. Those two are consistent only after dividing by a 0.45 g "
               "brain, and only the first can be compared across species. A second reports organ "
-              "distribution as a percentage of total fluorescence, with the brain not separately "
-              "resolved, and reports efficacy as the fraction of cells transfected, 4.6 per cent "
+              "distribution as a percentage of total fluorescence and resolves the brain at 15.3 per "
+              "cent of recovered fluorescence, a figure dominated by the vascular pool in a "
+              "0.45 g organ that receives roughly a sixth of cardiac output; efficacy is "
+              "reported as the fraction of neurons positive, 4.6 per cent "
               "of neurons [9]. A third reports a fold change in transgene mRNA against untreated "
               "animals [16]. None of the three can be converted into another without an assumed "
               "tissue mass, and with a mouse-to-human mass ratio of 3,111 that assumption is "
@@ -382,7 +384,7 @@ def discussion_insert(doc, N, X):
               "claims are load-bearing, and each corresponds to a measurement that could "
               "overturn it. First, if the therapeutic threshold for the protein of interest is "
               f"10\u2075 copies per cell rather than 10\u2074, then BBB-shuttle delivery falls to "
-              f"{X.p('BBB-shuttle IV', 1e5)} per cent of cells while FUS-BBB holds "
+              f"{X.p('BBB-shuttle IV', 1e5)} per cent of draws while FUS-BBB holds "
               f"{X.p('FUS-BBB + IV', 1e5)} per cent, and any conclusion that a systemically "
               "dosed shuttle is sufficient at tolerable exposure fails. Second, if intranasal "
               "delivery is claimed to be adequate, the claimant has to explain how "
@@ -419,7 +421,7 @@ def table5(doc, N, X):
           rows, [4.2, 2.6, 2.9, 2.4, 2.6, 2.2], page_break=True,
           note="Entries are the percentage of 100,000 Monte Carlo draws above the threshold, "
                "using the same draws as Table 2, so the 10\u2074 row reproduces it. The ordering "
-               f"of the five routes is the same at every threshold from {X.stable_band()} copies "
+               f"of the five routes is the same at every threshold between {X.stable_band()} copies "
                "per cell; below that the probability saturates near 100 per cent and above "
                "3 \u00d7 10\u2074 the ordering between BBB-shuttle and ICV/IT reverses because "
                "the surviving draws are set by the upper tail of the uptake prior rather than by "
@@ -567,10 +569,11 @@ def supp_addon(doc, N, X):
           "against the rule \u201cadvance if P(peak \u2265 10\u2074) \u2265 0.70\u201d.",
           ["Measurement", "Design", "Wrong decisions prevented, points"],
           rows, [5.4, 5.4, 4.2],
-          note="Points are percentage points of decision accuracy relative to the prior, which is "
-               f"correct {100 * V4['evsi']['value_prior']:.0f} per cent of the time and advances "
-               f"{100 * V4['evsi']['prior_prob_mean']:.0f} per cent of routes. Perfect information "
-               f"on all parameters would prevent {V4['evsi']['evppi_pts']:.1f} points. Values are "
-               "mean-plug-in approximations formed by importance weighting; they are not exact "
-               "expected values of sample information.")
+          note="Points are percentage points of decision accuracy relative to the prior, under "
+               f"which mean cell coverage is {100 * V4['evsi']['prior_prob_mean']:.0f} per cent "
+               f"(below the 70 per cent advance threshold, so the prior decision is to hold and is "
+               f"correct {100 * V4['evsi']['value_prior']:.0f} per cent of the time). Perfect "
+               f"information on all parameters would prevent {V4['evsi']['evppi_pts']:.1f} points. "
+               "Values are mean-plug-in approximations formed by importance weighting; they are "
+               "not exact expected values of sample information.")
 

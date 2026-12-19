@@ -31,7 +31,6 @@ COPIES_PER_MG = 7.30e14          # 2,500-nt mRNA, ~825 kDa
 MTD_HEPATIC_MG = 47.0            # 1.0 mg/kg x 67% hepatic sequestration, 70 kg
 N_HUMAN_MICROGLIA = 1.0e10
 N_HUMAN_NEURONS = 8.6e10
-N_MOUSE_NEURONS = 7.0e7
 
 # ------------------------------------------------------------------ parameters
 INTRACELLULAR = {
@@ -184,7 +183,8 @@ def summarise(m, label=""):
     d["lber_iqr"] = [float(np.percentile(lber, 25)), float(np.percentile(lber, 75))]
     d["median_dose_mg"] = float(np.median(m["dose"]))
     d["median_liver_mg"] = float(np.median(m["dose"] * m["f_liver"]))
-    d["median_brain_mg"] = float(np.median(m["dose"] * m["f_brain"]))
+    # mass that must reach parenchyma at the required dose (NOT at the prior dose)
+    d["median_brain_mg"] = float(np.median(req * m["f_brain"]))
     d["median_phi"] = float(np.median(m["phi"]))
     return d
 
@@ -325,7 +325,7 @@ def repeat_dose_series(params, n_target, regimen_h, n_doses, n=2000, seed=11,
     T = np.arange(0.0, regimen_h * n_doses + 1.0, 1.0)
     P_tot = np.zeros((n, T.size))
     for k in range(n_doses):
-        scale = max(abc_floor, 1.0 - abc_loss) ** k
+        scale = max(abc_floor, (1.0 - abc_loss) ** k)
         t_shift = k * regimen_h
         idx = T >= t_shift
         sub = peak_curve(E1 * scale, ic, T[idx] - t_shift)

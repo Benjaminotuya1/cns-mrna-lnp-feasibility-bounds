@@ -49,29 +49,27 @@ def front_matter(doc, N):
     para(doc, "Abstract", align="left", bold=True, space_after=4).runs[0].font.size = Pt(12)
 
     abstract = (
-        "Messenger RNA lipid nanoparticles (mRNA-LNP) are entering clinical development for "
-        "central nervous system disease, yet there is no agreed way to compare delivery routes "
-        "on a common footing. Rodent-to-human extrapolations mix two questions: how much "
-        "reaches the brain, and how concentrated it becomes there. I built a small mass-balance "
-        "model with one convention: f_brain is the "
-        "fraction of dose reaching parenchyma and \u03c6 the fraction of target cells inside the "
-        "volume reached, so the whole-brain mean is E_w = D·C·f_brain·f_cell/N and local "
-        "exposure exceeds it by exactly 1/\u03c6. Protein copies per cell follow a three-state "
-        "cascade in closed form. Five routes were simulated in mouse and human with 100,000 "
-        "draws each. Because E_w is linear in f_brain and inverse in target-cell number, "
-        "exposure depends on mass per cell, not geometry. In "
-        f"human microglia the median peak was {N.med('Standard IV')} copies/cell for standard IV, "
-        f"{N.med('BBB-shuttle IV')} for BBB-shuttle, {N.med('Intranasal')} for intranasal, "
-        f"{N.med('FUS-BBB + IV')} for FUS-BBB and {N.med('ICV/IT')} for ICV/IT, with "
-        f"{N.p4('Standard IV')}, {N.p4('BBB-shuttle IV')}, {N.p4('Intranasal')}, "
-        f"{N.p4('FUS-BBB + IV')} and {N.p4('ICV/IT')}% of draws above 10,000; the ordering holds "
-        f"across a 100-fold range of thresholds. Hepatic load per unit brain exposure spanned "
-        "three orders of magnitude. Variance followed prior width: under within-route priors, "
-        "translation rate alone explained 44%. A decision analysis ranks which measurement would "
-        "settle the comparison first: counting mRNA per cell removes 27 points of decision "
-        "error, translation rate 12, escape efficiency 1. The quantities worth "
-        "reporting are distributions of mass per target cell, the fraction of cells reached, and "
-        "the hepatic cost of delivery."
+        "Messenger RNA lipid nanoparticles are entering clinical development for central "
+        "nervous system disease, yet no agreed accounting basis exists to compare delivery "
+        "routes. Rodent-to-human extrapolations can conflate two distinct quantities: the mass "
+        "of mRNA reaching brain parenchyma and its concentration inside the volume accessed. "
+        "Mixing them inflates local exposure, reorders routes and turns assumptions into "
+        "apparent predictions. We built the smallest model that keeps them separate. Under "
+        "one convention, brain uptake f_brain is the fraction of dose reaching parenchyma "
+        "and \u03c6 the fraction of target cells inside the volume reached, so the "
+        "whole-brain mean is E_w = D\u00b7C\u00b7f_brain\u00b7f_cell/N and local exposure "
+        "exceeds it by exactly 1/\u03c6. Protein per cell follows from a closed-form "
+        "three-state cascade. Five routes were simulated in mouse and human (100,000 draws "
+        "each, literature priors). The parenchymal mass needed to place a human microglial "
+        "cell at 10\u2074 copies is 0.10\u20130.22 mg across all five routes because "
+        "f_brain cancels from the per-cell requirement; routes differ in the dose required "
+        "and its hepatic cost, with the liver-to-brain exposure ratio spanning three orders "
+        "of magnitude (1.15 to 1,041). Variance tracks prior width rather than biology: "
+        "under within-route priors the parameter ranking inverts, making sensitivity tables "
+        "uninterpretable without their priors. Decision analysis shows that a single-cell "
+        "mRNA count prevents 27.1 percentage points of Go/No-Go error, whereas an endosomal "
+        "escape assay prevents 1.4. Reporting mass per target cell, fraction of cells "
+        "reached and hepatic cost makes route comparisons auditable."
     )
     para(doc, abstract, space_after=8)
 
@@ -115,9 +113,10 @@ def introduction(doc, N):
     para(doc, "Quantitative frameworks for this kind of question exist. Physiologically based "
               "pharmacokinetic (PBPK) models describe antibody and protein disposition in brain "
               "and cerebrospinal fluid [24,25], in vitro–in vivo extrapolation links transporter "
-              "and permeability data to brain partitioning [25], and quantitative systems "
-              "pharmacology has been applied to mRNA-LNP disposition and protein expression, as "
-              "reviewed for model-informed drug development [26,27]. These models are more "
+              "and permeability data to brain partitioning [25], and pharmacometric and "
+              "quantitative systems pharmacology models for LNP-encapsulated mRNA therapeutics "
+              "have recently been systematically reviewed for model-informed drug development "
+              "[26,27]. These models are more "
               "mechanistically complete than anything presented here. Their limitation for the "
               "present question is different: they require parameters — tissue-level "
               "permeability–surface area products, transcytosis rates, intracellular trafficking "
@@ -126,31 +125,38 @@ def introduction(doc, N):
               "value of a model lies less in its structure than in whether its bookkeeping can be "
               "audited and its assumptions stated in a form that experimentalists can attack.")
 
-    para(doc, "Bookkeeping is where this literature is weakest, and the failure mode is "
-              "specific. Two different quantities are routinely conflated: the total mass of "
-              "mRNA that reaches the organ, and the concentration of that mass inside the volume "
-              "that the route actually accesses. If a model treats a 'spatial' factor as a "
-              "dilution when converting dose to organ-average exposure and then divides by the "
-              "same factor again when converting organ-average exposure to local concentration, "
-              "the local value is inflated by the square of that factor. For a route that "
-              "accesses 3% of the brain, the error is roughly thirty-fold; for a route that "
-              "accesses 1% of the brain, a thousand-fold. Because the factor differs by route, "
-              "the error does not cancel in a route comparison: it reorders routes. The same "
+    para(doc, "Bookkeeping is where route-comparison models are most vulnerable, and the "
+              "failure mode is specific. Two distinct quantities must be kept apart: the total "
+              "mass of mRNA that reaches the organ, and the concentration of that mass inside "
+              "the volume that the route actually accesses. If a model treats a 'spatial' factor "
+              "as a dilution when converting dose to organ-average exposure and then divides by "
+              "the same factor again when converting organ-average exposure to local "
+              "concentration, the local value is inflated by the square of that factor relative "
+              "to the organ average, and by that factor itself relative to the correct local "
+              "value. For a route that accesses 3% of the brain the double application overstates "
+              "local concentration thirty-three-fold; at 1% it overstates it one-hundred-fold. "
+              "Because the factor differs by route, the error does not cancel in a route "
+              "comparison: it reorders routes. We encountered this exact trap in an earlier "
+              "formulation of our own model (audited in Supplementary Table S3), and it is "
+              "compounded by incompatible reporting units across the published CNS LNP literature "
+              "(%ID, ng/g, % fluorescence, and fold change). The same "
               "bookkeeping problem affects the interpretation of species differences. If the "
               "predicted mouse-to-human drop is attributed to 'allometric brain mass' while the "
               "actual arithmetic is driven by the ratio of assumed brain uptake fractions, then "
               "the number is a property of the assumptions and not a prediction about biology.")
 
-    para(doc, "This paper takes the opposite approach to complexity. I build the smallest "
-              "model that can answer the route question, impose one mass convention on it, and "
-              "then ask how much of the answer is model and how much is prior. Three questions "
-              "are addressed. First, under a single convention, how do five clinically relevant "
-              "routes rank in human whole brain, in the volume each route reaches, and in "
-              "neurons as opposed to microglia? Second, what does the mouse-to-human difference "
-              "consist of once the convention is fixed, and how much of it is anatomy? Third, "
-              "how much of the reported variability is attributable to the width of the priors "
-              "rather than to biology, and does the ranking survive priors that are narrowed to "
-              "plausible within-route spreads?")
+    para(doc, "This paper is therefore designed as a methodological feasibility-bounds, "
+              "uncertainty-analysis and study-design framework rather than a fitted predictive "
+              "PBPK model. Rather than adding unmeasured structure, we "
+              "impose a single accounting convention on the smallest model that can answer the "
+              "route question, and then ask how much of the answer is model and how much is "
+              "prior. Three questions follow from that constraint: under one convention, how do "
+              "five clinically relevant routes rank in human whole brain, in the volume each "
+              "route reaches, and in neurons as opposed to microglia; what does the "
+              "mouse-to-human difference consist of once the convention is fixed, and how much "
+              "of it is anatomy rather than assumption; and how much of the reported variability "
+              "is prior width rather than biology, so that the ranking can be tested against "
+              "priors narrowed to plausible within-route spreads.")
 
     para(doc, "Three deliberate restrictions define the scope. The model contains no plasma "
               "compartment, so it says nothing about LNP clearance, protein corona formation or "
@@ -180,7 +186,7 @@ def methods(doc, N):
               "milligram of mRNA, cell counts) or literature-anchored ranges (Table 1). The "
               "consequence is that the model cannot be 'validated' in the usual sense; it can "
               "only be audited for internal consistency and for the plausibility of its priors, "
-              "which is the standard I apply throughout.")
+              "which is the standard we apply throughout.")
 
     h2(doc, "2.2 One mass convention")
     para(doc, "Let D be the administered dose (mg), C the number of mRNA copies per mg "
@@ -214,7 +220,7 @@ def methods(doc, N):
               "total mass delivered to parenchyma — and can be compared directly.")
 
     h2(doc, "2.3 Intracellular kinetics")
-    para(doc, "Once inside the cytosol, mRNA is translated and both species turn over. I use "
+    para(doc, "Once inside the cytosol, mRNA is translated and both species turn over. We use "
               "the smallest scheme that reproduces the two features that matter for dosing: a "
               "delay before protein appears and a slower decay of protein than of mRNA. Let E, M "
               "and P be endosomal mRNA awaiting escape, cytosolic mRNA and protein, "
@@ -314,32 +320,35 @@ def methods(doc, N):
               "reduce to a ratio of prior widths, so that a 'finding' about which parameter "
               "matters most is often a restatement of which parameter was given the widest "
               "range, a trap that the systems-biology literature on global uncertainty analysis "
-              "has described in general terms [37]. I therefore separate two questions that are "
+              "has described in general terms [37]. We therefore separate two questions that are "
               "usually merged.")
 
     para(doc, "The first question is how variance is allocated under the priors actually used. "
               "Because P_max is a product of the input factors raised to the first power (for "
               "dose, f_brain, f_cell, \u03b7 and k_t), the first-order Sobol index of input j has "
               "the closed form")
-    eq(doc, r"S_{1,j} = \frac{D_{j}^{2}}{D_{1}^{2}+D_{2}^{2}+\ldots+D_{n}^{2}},"
+    eq(doc, r"S_{1,j} = \frac{\left(\Delta_{j}\log_{10}x_{j}\right)^{2}/12}{\mathrm{Var}\left(\log_{10}P_{max}\right)},"
             r"\qquad D_{j} = \Delta\log_{10}x_{j}", 8, doc._eqdir)
-    para(doc, "so that the ratio of any two indices equals the ratio of the squared log-widths "
-              "of their priors and is independent of the model. This identity is a diagnostic, "
-              "not a result: it states what my assumptions imply, and it can be used to check "
-              "an implementation. I report it alongside a Saltelli/Jansen estimate of the first "
+    para(doc, "so that the ratio of any two indices among the five multiplicative inputs "
+              "equals the ratio of the squared log-widths of their priors and is independent of "
+              "the model; for the two half-lives, which enter through the kinetic shape with "
+              "local log-elasticity \u03b1_j < 1, the numerator is weighted by \u03b1_j\u00b2. "
+              "This identity is a diagnostic, not a result: it states what our assumptions imply, "
+              "and it can be used to check an implementation. We report it alongside a "
+              "Saltelli/Jansen estimate of the first "
               "and total indices [38] computed on the same model, and treat agreement between "
               "the two as evidence that the estimator is behaving, not as evidence that the "
               "biology has been discovered. The total index is estimated as")
-    eq(doc, r"S_{T,j} = \frac{\mathrm{mean}\left[(f_{A}-f_{AB})^{2}\right]}{2N\,\mathrm{Var}(f)}", 9, doc._eqdir)
+    eq(doc, r"S_{T,j} = \frac{\mathrm{mean}\left[(f_{A}-f_{AB})^{2}\right]}{2\,\mathrm{Var}(f)}", 9, doc._eqdir)
     para(doc, "with N = 16,384 base samples, the mean taken over the N quasi-random points, and two model evaluations per factor per sample. "
-              "Where the first-order estimator and the analytic identity disagree, I report "
-              "both and state which I regard as correct: the analytic value is exact for this "
+              "Where the first-order estimator and the analytic identity disagree, we report "
+              "both and state which we regard as correct: the analytic value is exact for this "
               "model structure, so disagreement indicates estimator noise rather than "
               "interaction. This matters because the first-order Jansen/Saltelli estimator is "
               "known to be biased in finite samples for models with skewed output "
               "distributions, and the bias here is up to 30% for the narrowest factors.")
 
-    para(doc, "The second question is whether the ranking survives a change of priors. I "
+    para(doc, "The second question is whether the ranking survives a change of priors. We "
               "repeated the decomposition with every prior narrowed to a within-route spread "
               "\u2014 2\u00d7 for dose, brain uptake, the two half-lives and \u03c6, 1.5\u00d7 "
               "for target-cell share and escape efficiency, 3\u00d7 for translation rate, a "
@@ -350,7 +359,7 @@ def methods(doc, N):
               "ranks first under wide priors and again under "
               "narrow ones, its importance is a property of the biology; if the ranking "
               "inverts, the original ranking was a property of the priors. In addition to the "
-              "variance decomposition I report exact elasticities: the fold change in P_max and "
+              "variance decomposition we report exact elasticities: the fold change in P_max and "
               "in 7-day protein exposure produced by a two-fold change in each input, holding "
               "the others fixed. For a linear cascade these elasticities are exact and require "
               "no sampling (Table S7).")
@@ -358,7 +367,7 @@ def methods(doc, N):
     h2(doc, "2.8 Cell-to-cell heterogeneity")
     para(doc, "A population mean of 10,000 copies per cell is compatible with a wide range of "
               "outcomes at the level of the individual cell, and therapeutic effect is likely to "
-              "depend on the upper tail of the distribution rather than on its mean. I "
+              "depend on the upper tail of the distribution rather than on its mean. We "
               "therefore superimposed log-normal cell-to-cell heterogeneity on the population "
               "mean, with geometric standard deviation \u03c3 between 0.5 and 1.5 log units, "
               "and computed the fraction of cells exceeding a threshold:")
@@ -372,7 +381,7 @@ def methods(doc, N):
               "The resulting per-cell percentages are tabulated in Table S4.")
 
     h2(doc, "2.9 Repeat dosing")
-    para(doc, "Single-dose exposure is the wrong target for a chronic CNS indication, so I "
+    para(doc, "Single-dose exposure is the wrong target for a chronic CNS indication, so we "
               "simulated repeated intravenous dosing at 72 h and at 1 week for three routes. "
               "Responses are superposed linearly, which is exact for a linear cascade, with one "
               "non-linearity added by hand: an attenuation of each successive dose to represent "
@@ -386,7 +395,7 @@ def methods(doc, N):
     para(doc, "Because P_max depends on the product f_brain × \u03b7 and on little else at "
               "fixed dose, the set of parameter combinations achieving a given probability of "
               "reaching 10⁴ copies per cell is a curve in the (f_brain, \u03b7) plane rather "
-              "than a region. I computed that curve on a 60 × 60 log-spaced grid at a fixed "
+              "than a region. We computed that curve on a 60 × 60 log-spaced grid at a fixed "
               "35 mg intravenous dose and 15% target-cell share, recording the probability of "
               "10⁴ copies per cell at each node, and extracted the 50% and 90% contours. The "
               "product f_brain × \u03b7 along each contour is reported as an interval, since a "
@@ -406,7 +415,7 @@ def methods(doc, N):
               "systematically favoured focal routes over diffuse ones. Supplementary Table S3 "
               "reproduces the earlier ratios, identifies the implied f_sp for each route, and "
               "gives the corrected ratio; every number in the present paper is computed under "
-              "equation (2). I report this because the error is generic rather than personal: "
+              "equation (2). We report this because the error is generic rather than personal: "
               "any model that carries a 'fraction of brain accessed' term must state whether "
               "that term multiplies mass or divides it, and must not do both.")
 
