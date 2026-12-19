@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+build/
+Submission*/
+*.docx
+!figures_v2/*.png
+!figures_v4/*.png

@@ -1,6 +1,0 @@
-Route,Human_Dose_mg,Total_Brain_Frac_Pct,Accessible_Volume_f_spatial,Microglia_Share,Hepatic_Sink,Primary_Source
-Standard IV LNP,7–47,0.02–0.20%,85–100%,5–20%,55–80%,Adams 2018; Gillmore 2021; Akinc 2010; Pardi 2015
-BBB-Shuttle IV LNP,7–47,0.30–2.00%,85–100%,8–25%,45–75%,Ma 2020; Wang 2025 Nat Mater; Pardridge 2022
-Intranasal LNP,0.2–1.5,0.05–0.50%,5–15%,10–25%,1–5%,Lochhead & Thorne 2012; Djupesland 2013; Erdo 2018
-FUS-BBB + IV LNP,7–47,0.10–0.80%,1–8%,10–30%,50–78%,Ogawa 2022; Yang 2025; Meng 2021
-ICV / Intrathecal LNP,0.5–10,1.00–15.00%,5–18%,15–35%,2–10%,Wolak & Thorne 2013; Pizzo 2018; Nabhan 2016
